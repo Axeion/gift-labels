@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Labels &amp; Order Thank-Yous</title>
+<meta name="claude:search" content="A 4x6 printable maker for joke gift shipping labels and thank-you cards, in pure black and white for thermal label printers. Pick a label idea such as North Pole customs, hazmat, doctor's orders, birthday express or retirement release, or a gift-code card in a blocky game style, or a vertical 2x3 or horizontal 3x2 Christmas gift tag sticker such as holly, snowflakes, ugly sweater, gingerbread, Santa special delivery or do not open until Christmas, or a seller thank-you-for-your-order card for parcels in a receipt, certificate, postcard, poster or classic design, funny or sincere, then edit every line and download a PDF or PNG. Looks like a parcel label taped to a kraft cardboard box. Also called a gift tag generator, funny shipping label, thank-you note printer or label printer template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: gag gifts and heartfelt notes, both printed straight like real stationery
+   IDEA a label-and-card print desk: thermal 4x6 stock slapped on kraft cardboard boxes
+   PICTURE the live 4x6 label or card itself, taped to the box, redrawn as you type; idea cards carry mini previews
+   COLOUR kraft cardboard ground, pine green header, cranberry accent; prints stay pure black on white
+   TYPE Archivo 800 for titles, Archivo for text; prints use system Arial, Georgia and Courier so exports match
+   LAYOUT laptop: preview left (sticky), tabs then ideas then form right; phone: title, tabs, preview, buttons, ideas, form */
+:root{color-scheme:light dark;--bg:light-dark(#c99b63,#2a1d11);--ink:light-dark(#2b1a0b,#f2e4cf);--paper:light-dark(#fff8ee,#1c150e);--line:light-dark(#d9c3a3,#4a3826);--pine:light-dark(#11402e,#0b2a1e);--red:light-dark(#b0102c,#ff5d70);--soft:light-dark(#6b4f33,#c9b496)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--pine);color:#fff;padding-block:28px 22px}
+header .in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:8px 0 0;max-width:62ch;color:#d8eadf}
+h2{font-weight:800;font-size:24px;line-height:1.1;margin:0}
+h3{font-weight:600;font-size:16px;margin:0;color:var(--soft)}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,#c8102e 0 12px,#fff 12px 24px)}
+.tabs{max-width:1240px;margin:22px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:0 22px;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+main{max-width:1240px;margin:0 auto;padding-block:20px 48px;display:grid;gap:28px}
+.side{display:grid;gap:20px}
+@media(min-width:700px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.box{position:sticky;top:16px}}
+.box{display:grid;gap:16px;justify-items:center}
+.lab{position:relative;width:100%;max-width:420px;background:#fff;transform:rotate(-1deg);box-shadow:0 2px 0 rgba(0,0,0,.15),6px 10px 0 rgba(60,35,10,.22)}
+.lab::before,.lab::after{content:"";position:absolute;width:90px;height:26px;background:rgba(255,255,240,.45);border:1px solid rgba(255,255,255,.4);top:-12px;transform:rotate(-8deg)}
+.lab::before{left:-24px}
+.lab::after{right:-24px;transform:rotate(9deg)}
+.lab svg{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.lab.sm{max-width:320px}
+.lab.sm.wide{max-width:440px}
+.lab svg.land,.idea .th svg.land{aspect-ratio:3/2}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:420px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);font-weight:600;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--paper) 85%,var(--ink))}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button.go:hover{filter:brightness(1.08)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.dpi{display:flex;align-items:center;gap:6px;font-size:14px}
+.dpi select{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);padding:0 8px}
+#msg{min-height:1.5em;font-size:14px;text-align:center;max-width:420px;margin:0}
+.panel{background:var(--paper);border-radius:14px;padding:clamp(16px,3vw,26px);display:grid;gap:22px}
+.ihead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.idea{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 12px 8px 8px;min-height:100px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-weight:400}
+.idea:hover{background:color-mix(in srgb,var(--paper) 90%,var(--ink))}
+.idea[aria-pressed=true]{border:2px solid var(--red);background:color-mix(in srgb,var(--paper) 88%,var(--red))}
+.idea .th{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);line-height:0}
+.idea .th svg{width:100%;height:auto;aspect-ratio:2/3;display:block}
+.idea b{display:block;font-size:16px;line-height:1.2}
+.idea span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:3px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+legend{font-weight:800;font-size:20px;margin-bottom:8px;padding:0}
+legend small{font-weight:400;font-size:14px;color:var(--soft);margin-left:6px}
+label.f{display:grid;gap:3px;font-size:14px;color:var(--soft)}
+label.f.w{grid-column:1/-1}
+label.f input,label.f select,label.f textarea{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:light-dark(#fff,#120d08);color:var(--ink);padding:0 10px;width:100%}
+label.f textarea{padding:8px 10px;line-height:1.4;resize:vertical}
+.chips{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;line-height:1.2}
+.chip svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip input:disabled+span{opacity:.45;cursor:not-allowed}
+.note{font-size:14px;color:var(--soft);margin:0;grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#pr{display:none}
+@media(max-width:460px){fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.lab{transition:transform .25s}.lab:hover{transform:rotate(0)}}
+@media print{@page{size:4in 6in;margin:0}html,body{background:#fff}header,.stripe,.tabs,main{display:none!important}#pr{display:block}#pr svg{width:4in;height:6in;display:block}}
+</style>
+<style id="pgsz"></style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Gift labels and order thank-yous</h1>
+<p>4×6 prints for the outside of a gift box, 2×3 tags for wrapped presents, or a thank-you note to drop in a customer’s parcel. Pure black and white, so they print clean on a thermal label printer. Pick an idea, then edit any line.</p>
+</div></header>
+<div class="stripe"></div>
+<nav class="tabs band" role="tablist" aria-label="What to make">
+<button type="button" role="tab" id="tLabels" aria-selected="true">Shipping labels</button>
+<button type="button" role="tab" id="tCards" aria-selected="false">Thank-yous &amp; gift codes</button>
+<button type="button" role="tab" id="tTags" aria-selected="false">2×3 gift tags</button>
+</nav>
+<main class="band">
+<section class="box" aria-label="Print preview">
+<div class="lab" id="labwrap"></div>
+<div class="acts">
+<button class="go" id="bPdf" type="button">Download PDF</button>
+<button id="bPng" type="button">Download PNG</button>
+<label class="dpi">at <select id="dpi"><option value="203">203 dpi</option><option value="300">300 dpi</option></select></label>
+<button id="bPrint" type="button">Print</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+</section>
+
+<div class="side" id="sideLabels">
+<section class="panel" aria-labelledby="ih">
+<div>
+<div class="ihead"><h2 id="ih">Label ideas</h2><button type="button" id="bSurprise">Surprise me</button></div>
+<p class="note" style="margin-top:6px">Each idea rewrites the jokes, sender, service and stickers. His name and address stay put.</p>
+</div>
+<div><h3>For the whiskey</h3><div class="ideas" id="ideasW"></div></div>
+<div><h3>For other Christmas gifts</h3><div class="ideas" id="ideasO"></div></div>
+<div><h3>Other occasions</h3><div class="ideas" id="ideasX"></div></div>
+</section>
+
+<form class="panel" id="form" autocomplete="off">
+<fieldset>
+<legend>Ship to</legend>
+<label class="f w">Name<input id="toName"></label>
+<label class="f w">Second line<input id="toL2"></label>
+<label class="f">Street<input id="toA1"></label>
+<label class="f">City, state, zip<input id="toA2"></label>
+</fieldset>
+<fieldset>
+<legend>From</legend>
+<label class="f">Name<input id="frName"></label>
+<label class="f">Second line<input id="frL2"></label>
+<label class="f">Street<input id="frA1"></label>
+<label class="f">City, state, zip<input id="frA2"></label>
+</fieldset>
+<fieldset>
+<legend>The goods</legend>
+<label class="f w">Contents<input id="contents"></label>
+<label class="f">Declared value<input id="value"></label>
+<label class="f">Weight<input id="weight"></label>
+<label class="f">Dimensions<input id="dims"></label>
+<label class="f">Deliver by<input id="deliver"></label>
+</fieldset>
+<fieldset>
+<legend>Service</legend>
+<label class="f w">Service level<select id="service"></select></label>
+<label class="f">Route code<input id="route"></label>
+<label class="f">Do not open until<input id="until"></label>
+<label class="f">Billing line<input id="bill"></label>
+<label class="f">Tracking number<input id="track"></label>
+<div class="row"><button type="button" id="bTrack">New tracking number</button></div>
+</fieldset>
+<fieldset>
+<legend>Handling stickers <small>pick up to 4</small></legend>
+<div class="chips" id="chips"></div>
+</fieldset>
+<fieldset>
+<legend>Fine print</legend>
+<label class="f w">Postage paid<input id="postage"></label>
+<label class="f w">Signature required<input id="sign"></label>
+<label class="f w">Barcode reads, when scanned<input id="code" maxlength="40"></label>
+<p class="note" id="codeNote">The barcode is real Code 128. Scan it with a phone and it shows this line. Under 30 plain characters scans best.</p>
+</fieldset>
+<p class="note">Addresses are sample text. Swap in real names before printing.</p>
+<div class="row"><button type="button" id="bReset">Reset label</button></div>
+</form>
+</div>
+
+<div class="side" id="sideCards" hidden>
+<section class="panel" aria-labelledby="ch">
+<div>
+<div class="ihead"><h2 id="ch">Order thank-you cards</h2><button type="button" id="cSurprise">Surprise me</button></div>
+<p class="note" style="margin-top:6px">Notes to drop in a parcel with an order, plus a card for printing a gift code. Set the From line to your shop name.</p>
+</div>
+<div><h3>Sincere</h3><div class="ideas" id="cardsS"></div></div>
+<div><h3>Funny</h3><div class="ideas" id="cardsF"></div></div>
+<div><h3>Gift code cards</h3><div class="ideas" id="cardsG"></div></div>
+</section>
+
+<form class="panel" id="cform" autocomplete="off">
+<fieldset>
+<legend>The card</legend>
+<label class="f w">Design<select id="cLayout"><option value="simple">Classic</option><option value="postcard">Postcard</option><option value="cert">Certificate</option><option value="big">Poster</option><option value="receipt">Receipt</option><option value="gift">Gift code</option></select></label>
+<label class="f w">Headline<input id="cTitle"></label>
+<label class="f">To<input id="cTo"></label>
+<label class="f">From<input id="cFrom"></label>
+<label class="f w">Sign-off<input id="cSign"></label>
+<label class="f w">Message<textarea id="cBody" rows="4"></textarea></label>
+<label class="f w ronly"><span id="cItemsL">Receipt lines <small>one per line, item = price; a line starting TOTAL prints large</small></span><textarea id="cItems" rows="7"></textarea></label>
+<label class="f w ronly"><span id="cCodeL">Barcode reads, when scanned</span><input id="cCode" maxlength="40"></label>
+<p class="note" id="cCodeNote" hidden></p>
+</fieldset>
+<p class="note">“The Closet Shop” is sample text. Put your shop name in From before printing.</p>
+<div class="row"><button type="button" id="cReset">Reset card</button></div>
+</form>
+</div>
+
+<div class="side" id="sideTags" hidden>
+<section class="panel" aria-labelledby="tgh">
+<div>
+<div class="ihead"><h2 id="tgh">2×3 Christmas gift tags</h2><button type="button" id="tSurprise">Surprise me</button></div>
+<p class="note" style="margin-top:6px">Small stickers for wrapped presents. Each idea sets the design, headline and message. To, From and orientation stay put.</p>
+</div>
+<div><h3>Classic</h3><div class="ideas" id="tagsC"></div></div>
+<div><h3>Funny</h3><div class="ideas" id="tagsF"></div></div>
+</section>
+
+<form class="panel" id="tform" autocomplete="off">
+<fieldset>
+<legend>The tag</legend>
+<label class="f w">Design<select id="tLayout"></select></label>
+<label class="f w">Orientation<select id="tOrient"><option value="v">Vertical, 2 × 3 in</option><option value="h">Horizontal, 3 × 2 in</option></select></label>
+<label class="f">To<input id="tTo"></label>
+<label class="f">From<input id="tFrom"></label>
+<label class="f w">Headline<input id="tTitle"></label>
+<label class="f w">Message<textarea id="tBody" rows="3"></textarea></label>
+</fieldset>
+<p class="note">Vertical prints at 2×3 inches, horizontal at 3×2. PNG and PDF export at that size; print at 100% scale.</p>
+<div class="row"><button type="button" id="tReset">Reset tag</button></div>
+</form>
+</div>
+</main>
+<div id="pr"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const up=s=>String(s??'').toUpperCase();
+const SANS="Arial, Helvetica, sans-serif",SERIF="Georgia, 'Times New Roman', serif",MONO="'Courier New', Courier, monospace",BLACK="'Arial Black', Arial, sans-serif";
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const now=new Date();
+const TODAY=`${now.getMonth()+1}/${now.getDate()}/${now.getFullYear()}`,TODAYS=`${MON[now.getMonth()]} ${now.getDate()}`;
+
+/* ---------- shipping labels ---------- */
+const SERV=[
+ {k:'1',name:'SLEIGH PRIORITY OVERNIGHT',label:'Sleigh Priority Overnight (1)'},
+ {k:'N',name:'NICE LIST PREMIUM',label:'Nice List Premium (N)'},
+ {k:'G',name:'REINDEER GROUND',label:'Reindeer Ground (G)'},
+ {k:'E',name:'ELF EXPRESS SAVER',label:'Elf Express Saver (E)'},
+ {k:'D',name:'DOOR-TO-RECLINER DIRECT',label:'Door-to-Recliner Direct (D)'},
+ {k:'X',name:'CUSTOMS INSPECTED INTL',label:'Customs Inspected International (X)'},
+ {k:'H',name:'HAZMAT SLEIGH GROUND',label:'Hazmat Sleigh Ground (H)'},
+ {k:'B',name:'BRIBE EXPRESS PRIORITY',label:'Bribe Express Priority (B)'},
+ {k:'R',name:'RX URGENT OVERNIGHT',label:'Rx Urgent Overnight (R)'},
+ {k:'M',name:'MRS. CLAUS CERTIFIED',label:'Mrs. Claus Certified (M)'},
+ {k:'C',name:'NAUGHTY LIST COAL FREIGHT',label:'Naughty List Coal Freight (C)'},
+ {k:'P',name:'PARTY PRIORITY OVERNIGHT',label:'Party Priority Overnight (P)'},
+ {k:'F',name:'FATHERS DAY FREIGHT',label:'Father’s Day Freight (F)'},
+ {k:'W',name:'WELCOME HOME GROUND',label:'Welcome Home Ground (W)'},
+ {k:'O',name:'OUT-OF-OFFICE FOREVER',label:'Out-of-Office Forever (O)'}
+];
+const ICON={
+ glass:'<path d="M11 5h18c1 10-3 16-9 17-6-1-10-7-9-17zM20 22v11M13 35h14M17 8l4 4-3 3 3 3"/>',
+ up:'<path d="M12 33V8M6 14l6-6 6 6M28 33V8M22 14l6-6 6 6M5 37h30"/>',
+ noshake:'<circle cx="20" cy="20" r="17"/><path d="M18 8h4v6c3 1 4 3 4 6v12H14V20c0-3 1-5 4-6zM8 32L32 8"/>',
+ snow:'<path d="M20 3v34M5 11.5l30 17M5 28.5l30-17M15 6l5 5 5-5M15 34l5-5 5 5M6 17l7 3-2 7M34 23l-7-3 2-7"/>',
+ eye:'<path d="M3 20c8-11 26-11 34 0-8 11-26 11-34 0zM6 34L34 6"/><circle cx="20" cy="20" r="5"/>',
+ clock:'<circle cx="20" cy="20" r="17"/><path d="M20 9v11l7 5"/>',
+ star:'<path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>',
+ gift:'<path d="M5 16h30v8H5zM8 24h24v13H8zM20 16v21M20 16c-3-8-12-8-10-2 1 2 6 2 10 2zM20 16c3-8 12-8 10-2-1 2-6 2-10 2z"/>',
+ magnify:'<circle cx="17" cy="17" r="11"/><path d="M25 25l11 11"/>',
+ flame:'<path d="M20 37c-8 0-13-5-13-12 0-8 7-11 7-19 4 3 6 7 6 11 2-2 3-4 3-7 6 5 10 10 10 16 0 7-5 11-13 11z"/>',
+ hazard:'<path d="M20 4L37 34H3zM20 15v9M20 29v1"/>',
+ zzz:'<path d="M5 12h10L5 24h10M19 21h8l-8 10h8M29 5h6l-6 8h6"/>',
+ noplow:'<circle cx="20" cy="20" r="17"/><path d="M20 9v22M11 14.5l18 11M11 25.5l18-11M8 32L32 8"/>',
+ crown:'<path d="M5 31L4 12l9 8 7-13 7 13 9-8-1 19zM5 35h30"/>',
+ heart:'<path d="M20 35S4 25 4 14c0-5 4-9 8-9 4 0 7 3 8 6 1-3 4-6 8-6 4 0 8 4 8 9 0 11-16 21-16 21z"/>',
+ lock:'<rect x="8" y="18" width="24" height="18" rx="2"/><path d="M13 18v-6a7 7 0 0 1 14 0v6M20 25v5"/>',
+ ret:'<path d="M14 6L6 14l8 8M6 14h18a10 10 0 0 1 0 20h-8"/>',
+ cup:'<path d="M6 14h22v10a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9zM28 17h3a4 4 0 0 1 0 8h-3M12 3c-2 3 2 4 0 7M18 3c-2 3 2 4 0 7M5 37h24"/>',
+ sock:'<path d="M14 3h12v17l8 6c3 3 1 10-4 10-2 0-4-1-6-3l-10-8zM14 9h12"/>',
+ list:'<path d="M9 4h22v32H9zM14 11h12M14 17h12M14 23h5M23 23l6 7M29 23l-6 7"/>',
+ cake:'<path d="M6 22h28v14H6zM6 28c4 3 7-3 10 0s7 3 10 0 6-3 8 0M13 22v-7M20 22v-7M27 22v-7M13 8c-2 2 0 4 0 4s2-2 0-4zM20 8c-2 2 0 4 0 4s2-2 0-4zM27 8c-2 2 0 4 0 4s2-2 0-4z"/>',
+ balloon:'<path d="M20 4c7 0 11 5 11 11 0 7-6 12-11 12S9 22 9 15C9 9 13 4 20 4zM18 27h4l-2 3zM20 30c-3 3 3 4 0 8"/>',
+ house:'<path d="M5 19L20 6l15 13M9 16v20h22V16M17 36V26h6v10"/>',
+ sun:'<circle cx="20" cy="20" r="7"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/>',
+ tie:'<circle cx="20" cy="20" r="17"/><path d="M17 8h6l-1 4 4 14-6 5-6-5 4-14zM8 32L32 8"/>'
+};
+const STK=[
+ {id:'fragile',ic:'glass',h:'FRAGILE',s:'Contains liquid Christmas spirit'},
+ {id:'up',ic:'up',h:'THIS SIDE UP',s:'Unlike him after pour number three'},
+ {id:'noshake',ic:'noshake',h:'DO NOT SHAKE',s:'It is whiskey, not a snow globe'},
+ {id:'cool',ic:'snow',h:'STORE COOL',s:'Neat, or one cube. Never three.'},
+ {id:'nopeek',ic:'eye',h:'NO PEEKING',s:'Not until the big day'},
+ {id:'aged',ic:'clock',h:'AGED WITH CARE',s:'Much like the recipient'},
+ {id:'elf',ic:'star',h:'ELF-INSPECTED',s:'Amount sampled: 0%. Honest.'},
+ {id:'share',ic:'gift',h:'SHARE A POUR',s:'The sender is free Dec 26'},
+ {id:'inspected',ic:'magnify',h:'INSPECTED',s:'Opened, sniffed, resealed'},
+ {id:'flame',ic:'flame',h:'FLAMMABLE',s:'Keep away from the yule log'},
+ {id:'caution',ic:'hazard',h:'CAUTION',s:'Contents may cause long stories'},
+ {id:'zzz',ic:'zzz',h:'MAY CAUSE NAPS',s:'Recliner use recommended'},
+ {id:'noplow',ic:'noplow',h:'NO SNOWBLOWING',s:'Do not operate after opening'},
+ {id:'crown',ic:'crown',h:'FAVORITE IN-LAW',s:'Sender, obviously'},
+ {id:'heart',ic:'heart',h:'MADE WITH LOVE',s:'Gift receipt not included'},
+ {id:'lock',ic:'lock',h:'SANTA-PROOF',s:'Tamper-evident seal'},
+ {id:'noreturn',ic:'ret',h:'NO RETURNS',s:'We lost the receipt'},
+ {id:'cup',ic:'cup',h:'CAFFEINATED',s:'Handle before coffee at own risk'},
+ {id:'sock',ic:'sock',h:'IT IS SOCKS',s:'Act surprised anyway'},
+ {id:'naughty',ic:'list',h:'NAUGHTY LIST',s:'Probation ends January 1'},
+ {id:'cake',ic:'cake',h:'CONTAINS CAKE',s:'Not really. Maybe.'},
+ {id:'balloon',ic:'balloon',h:'HANDLE WITH GLEE',s:'Party starts on opening'},
+ {id:'house',ic:'house',h:'HOME SWEET HOME',s:'Shoes off at the door'},
+ {id:'beach',ic:'sun',h:'OFF DUTY',s:'Out of office, permanently'},
+ {id:'tie',ic:'tie',h:'NOT A TIE',s:'We checked twice'}
+];
+const NP='North Pole, NP 00001';
+const W3=(o)=>({weight:'3.2 LBS',dims:'4 x 4 x 13 IN',deliver:'DEC 25',...o});
+const IDEAS=[
+ {id:'classic',g:'w',t:'Sleigh priority',p:'The original. Santa ships it overnight.',...W3({
+  toL2:'Keeper of the Good Glasses',frName:'Santa Claus',frL2:'c/o Your Favorite In-Law',frA1:'325 Candy Cane Lane',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey',value:'Priceless',
+  service:'1',route:'NP 12-25',until:'Christmas morning',bill:'BILL: NICE LIST',stickers:['fragile','up','noshake','elf'],
+  postage:'3 cookies + 1 glass of milk',sign:'Recipient must share one pour with the sender',code:'MERRY XMAS! SAVE ME A POUR'})},
+ {id:'customs',g:'w',t:'North Pole customs',p:'Seized, inspected, released. Mostly intact.',...W3({
+  toL2:'Declared Whiskey Enthusiast',frName:'North Pole Customs',frL2:'Dept. of Suspicious Liquids',frA1:'Inspection Bay 7',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey (claimed "for cooking")',value:'Disputed',weight:'3.2 LBS (WAS 3.3)',
+  service:'X',route:'CBP 12-25',until:'Inspection is complete',bill:'BILL: DUTY FREE',stickers:['inspected','lock','elf','noshake'],
+  postage:'Duty waived after one tasting',sign:'Recipient swears it is for medicinal use',code:'INSPECTED. VERY THOROUGHLY.'})},
+ {id:'hazmat',g:'w',t:'Hazardous materials',p:'Spirits ship as Class 3 flammable. Technically true.',...W3({
+  toL2:'Certified Spirits Handler',frName:'Elf Hazmat Team',frL2:'Wearing protective mittens',frA1:'Bunker 3, Workshop Sublevel',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey',value:'Highly volatile',
+  service:'H',route:'UN 3065',until:'A responsible adult is present',bill:'BILL: CLASS 3',stickers:['flame','caution','up','noplow'],
+  postage:'Hazard pay: 2 candy canes',sign:'Handler must be 21+ and wearing slippers',code:'CAUTION: SMOOTH CONTENTS'})},
+ {id:'bribe',g:'w',t:'Approval bribe',p:'Formal paperwork for favorite in-law status.',...W3({
+  toL2:'Head of the In-Law Ranking Committee',frName:'Your Favorite In-Law',frL2:'(Obviously)',frA1:'Top of the Holiday Card List',frA2:'The Family, NP 00001',
+  contents:'1 bribe (liquid): rare Templeton whiskey',value:'Your continued approval',
+  service:'B',route:'FAV 1ST',until:'Rankings are announced',bill:'BILL: THE OTHER IN-LAWS',stickers:['crown','heart','share','lock'],
+  postage:'Paid in full by the favorite',sign:'Recipient confirms the sender is the favorite',code:'I AM THE FAVORITE. CONFIRMED.'})},
+ {id:'rx',g:'w',t:'Doctor’s orders',p:'A prescription for surviving the holidays.',...W3({
+  toL2:'Patient: acute relative fatigue',frName:'Dr. K. Kringle, MD',frL2:'Doctor of Merriment',frA1:'North Pole Urgent Care',frA2:NP,
+  contents:'Rx: rare Templeton whiskey. Take 2 fingers as needed.',value:'Not covered by insurance',
+  service:'R',route:'RX 2-FNGR',until:'The relatives leave',bill:'BILL: COPAY 1 POUR',stickers:['zzz','noplow','cool','share'],
+  postage:'Copay waived',sign:'Refills unlimited, via the sender',code:'TAKE 2 FINGERS. CALL ME IN THE AM'})},
+ {id:'mrs',g:'w',t:'Mrs. Claus intercepted',p:'Santa tried to keep it. She said no.',...W3({
+  toL2:'Rightful Owner',frName:'Mrs. Claus',frL2:'Santa may not keep this',frA1:'The Big House, Candy Cane Lane',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey (Santa did NOT open it)',value:'Recovered',
+  service:'M',route:'RECOVERED',until:'Santa stops sulking',bill:'BILL: SANTA',stickers:['lock','nopeek','inspected','noreturn'],
+  postage:'Taken from Santa’s allowance',sign:'Recipient must not tell Santa where it went',code:'SANTA WANTS THIS BACK. SAY NO.'})},
+ {id:'recliner',g:'w',t:'Recliner express',p:'Delivered straight to his favorite chair.',...W3({
+  toL2:'Seat 1A (the recliner)',frName:'Recliner Express',frL2:'Door-to-Chair Service',frA1:'Living Room Hub',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey + 1 nap',value:'Game-day essential',deliver:'KICKOFF',
+  service:'D',route:'CHAIR 1A',until:'The game is on',bill:'BILL: REMOTE CONTROL',stickers:['zzz','up','cool','share'],
+  postage:'Paid in remote control privileges',sign:'Signature optional. Nap required.',code:'DELIVERED TO RECLINER. ENJOY.'})},
+ {id:'naughty',g:'w',t:'Naughty list freight',p:'Coal was out of stock. Lucky him.',...W3({
+  toL2:'Naughty List, Probationary',frName:'Santa Claus',frL2:'Coal Department',frA1:'Coal Shed, Rear Entrance',frA2:NP,
+  contents:'1 bottle rare Templeton whiskey (coal substitute)',value:'Better than coal',
+  service:'C',route:'NGHTY 1',until:'Behavior improves',bill:'BILL: ELF HR',stickers:['naughty','aged','noreturn','fragile'],
+  postage:'Paid in 1 lump of coal (refunded)',sign:'Recipient promises to be nice in the new year',code:'COAL WAS SOLD OUT. MERRY XMAS.'})},
+ {id:'coffee',g:'o',t:'Caffeine shipment',p:'For anyone who is human only after coffee.',
+  toL2:'Not a Morning Person',frName:'Santa Claus',frL2:'Night Shift, Workshop',frA1:'325 Candy Cane Lane',frA2:NP,
+  contents:'1 bag whole bean coffee',value:'Essential',weight:'1 LB',dims:'8 x 5 x 3 IN',deliver:'DEC 25',
+  service:'E',route:'BREW 0600',until:'After the first cup',bill:'BILL: SLEEP DEBT',stickers:['cup','caution','up','heart'],
+  postage:'1 shot of espresso',sign:'Signature not legible before 9 AM',code:'DO NOT TALK TO ME BEFORE COFFEE'},
+ {id:'wine',g:'o',t:'Wine, handle with grace',p:'For the mother-in-law, or anyone with taste.',
+  toL2:'Chief Wine Officer',frName:'Santa Claus',frL2:'Sommelier Division',frA1:'The Cellar, Candy Cane Lane',frA2:NP,
+  contents:'1 bottle red wine',value:'Worth every glass',weight:'3 LBS',dims:'4 x 4 x 13 IN',deliver:'DEC 25',
+  service:'N',route:'VINO 5PM',until:'5 PM somewhere',bill:'BILL: CHEESE BOARD',stickers:['up','heart','share','noreturn'],
+  postage:'Paid in 1 cheese board',sign:'Recipient must pour the sender a glass',code:'CHEERS! POUR ONE FOR ME.'},
+ {id:'socks',g:'o',t:'Socks, again',p:'Manage expectations early.',
+  toL2:'Annual Sock Recipient',frName:'Santa Claus',frL2:'Department of Practical Gifts',frA1:'325 Candy Cane Lane',frA2:NP,
+  contents:'1 pair socks (yes, again)',value:'Toasty',weight:'0.2 LBS',dims:'8 x 6 x 2 IN',deliver:'DEC 25',
+  service:'G',route:'SOX 25',until:'You practice your surprised face',bill:'BILL: GRANDMA',stickers:['sock','heart','noreturn','nopeek'],
+  postage:'Paid in 1 lint ball',sign:'Recipient must act surprised',code:'IT IS SOCKS. YOU KNEW.'},
+ {id:'spicy',g:'o',t:'Spicy cargo',p:'Hot sauce, chili oil, anything that bites back.',
+  toL2:'Licensed Heat Seeker',frName:'Elf Hazmat Team',frL2:'Pepper Containment Unit',frA1:'Bunker 3, Workshop Sublevel',frA2:NP,
+  contents:'1 bottle extremely hot sauce',value:'Scoville-priced',weight:'1 LB',dims:'6 x 3 x 3 IN',deliver:'DEC 25',
+  service:'H',route:'HOT 1M',until:'Milk is on hand',bill:'BILL: TOMORROW YOU',stickers:['flame','caution','up','noreturn'],
+  postage:'Paid in 1 glass of milk',sign:'Recipient accepts responsibility for tomorrow',code:'TOO HOT FOR THE SLEIGH'},
+ {id:'birthday',g:'x',t:'Birthday express',p:'Another trip around the sun, shipped priority.',
+  toL2:'Officially One Year Wiser',frName:'Birthday Logistics',frL2:'Candle Counting Division',frA1:'1 Frosting Lane',frA2:'Party Town, USA 00001',
+  contents:'1 birthday gift (shake gently, if at all)',value:'Age-appropriate',weight:'2 LBS',dims:'10 x 8 x 4 IN',deliver:'TODAY',
+  service:'P',route:'BDAY +1',until:'The candles are out',bill:'BILL: THE CAKE FUND',stickers:['cake','balloon','nopeek','up'],
+  postage:'Paid in birthday wishes',sign:'Recipient must make a wish first',code:'HAPPY BIRTHDAY! MAKE A WISH'},
+ {id:'fathers',g:'x',t:'Father’s Day freight',p:'Certified not a tie. We checked.',
+  toL2:'Grill Master, Part-Time Comedian',frName:'Dad Joke Depot',frL2:'Pun Department',frA1:'Garage Workbench',frA2:'Suburbia, USA 00001',
+  contents:'1 gift that is NOT a tie',value:'Dad-approved',weight:'3 LBS',dims:'12 x 8 x 4 IN',deliver:'3RD SUN IN JUNE',
+  service:'F',route:'DAD 01',until:'The grill is lit',bill:'BILL: MOM',stickers:['tie','zzz','up','caution'],
+  postage:'Paid in 3 dad jokes',sign:'Recipient must tell one joke on delivery',code:'HI HUNGRY, I AM DAD'},
+ {id:'house',g:'x',t:'Housewarming',p:'For new keys and empty walls.',
+  toL2:'New Homeowner, Very Proud',frName:'Welcome Wagon Freight',frL2:'Moving Box Recovery Unit',frA1:'The Old Place',frA2:'Somewhere, USA 00001',
+  contents:'1 housewarming gift (box 47 of 47)',value:'Unpacked eventually',weight:'4 LBS',dims:'12 x 12 x 6 IN',deliver:'MOVE-IN DAY',
+  service:'W',route:'HOME 1',until:'The couch is in',bill:'BILL: THE MOVERS',stickers:['house','up','heart','caution'],
+  postage:'Paid in pizza for the moving crew',sign:'Recipient must give a house tour',code:'WELCOME HOME!'},
+ {id:'retire',g:'x',t:'Retirement release',p:'Out of office, permanently.',
+  toL2:'Former Employee, Current Napper',frName:'The Office',frL2:'HR, Final Paperwork',frA1:'Cubicle 4B (now vacant)',frA2:'Corporate Park, USA 00001',
+  contents:'1 retirement gift + unlimited free time',value:'Decades of service',weight:'2.5 LBS',dims:'10 x 6 x 4 IN',deliver:'LAST DAY',
+  service:'O',route:'OOO 4EVR',until:'The alarm clock is gone',bill:'BILL: PENSION FUND',stickers:['beach','zzz','noreturn','heart'],
+  postage:'Paid in unused vacation days',sign:'Recipient must never check email again',code:'OUT OF OFFICE. FOREVER.'}
+];
+const META=['id','g','t','p'];
+const strip=i=>{const o={};for(const k in i)if(!META.includes(k))o[k]=Array.isArray(i[k])?[...i[k]]:i[k];return o};
+const DEF={toName:'The Father-in-Law',toA1:'1 Recliner Way',toA2:'Hometown, USA 12251',track:'NP 1225 2026 0750 RYE1',idea:'classic',...strip(IDEAS[0])};
+const FIELDS=['toName','toL2','toA1','toA2','frName','frL2','frA1','frA2','contents','value','weight','dims','deliver','service','route','until','bill','track','postage','sign','code'];
+
+/* ---------- thank-you cards ---------- */
+const SHOP='The Closet Shop';
+const RCPT='Your item = 1\nPacked with care = YES\nTissue paper = PREMIUM\nPet hair = 0 (WE TRIED)\nGood vibes = INCLUDED\nTOTAL = 1 HAPPY SELLER';
+const CARDS=[
+ {id:'order',g:'s',t:'Thank you for your order',p:'Classic. The warm, all-purpose parcel note.',layout:'simple',title:'Thank you',to:'lovely buyer',
+  body:'Thank you so much for your order! I hope you love it as much as I did. Every purchase gives clothes a second life, and that matters.',sign:'With love,',from:SHOP,items:'',code:''},
+ {id:'small',g:'s',t:'Shopping small',p:'Postcard. A real person packed this.',layout:'postcard',title:'Thanks for shopping small',to:'My lovely buyer',
+  body:'A real person packed this parcel, and your order made their day. Thank you for choosing second-hand.',sign:'Warmly,',from:SHOP,items:'',code:''},
+ {id:'bigthanks',g:'s',t:'Big thank you',p:'Poster. Big letters, plus a promise to help.',layout:'big',title:'THANK YOU',to:'For your order',
+  body:'I hope it fits perfectly and gets worn a lot. If anything is not right, send me a message and I will sort it out.',sign:'Enjoy it,',from:SHOP,items:'',code:''},
+ {id:'review',g:'s',t:'Review request',p:'Certificate. Thanks first, review ask second.',layout:'cert',title:'Appreciation',to:'Our Lovely Buyer',
+  body:'For choosing second-hand and supporting a small seller. If you are happy with your order, a quick review means the world.',sign:'Seller, with thanks',from:SHOP,items:'',code:''},
+ {id:'receipt',g:'f',t:'Order receipt',p:'Receipt. Packed with care, pet hair zero.',layout:'receipt',title:'ORDER RECEIPT',to:'My favorite buyer',
+  items:RCPT,body:'No returns on good vibes. Thank you for shopping second-hand!',sign:'THANK YOU, COME AGAIN',from:SHOP,code:'THANK YOU FOR YOUR ORDER'},
+ {id:'adopted',g:'f',t:'Adopted!',p:'Poster. The item has found its forever home.',layout:'big',title:'ADOPTED!',to:'Officially',
+  body:'This piece has found a new home. Please give it lots of wear and the occasional wash. It is used to being loved.',sign:'Proud previous owner,',from:SHOP,items:'',code:''},
+ {id:'preloved',g:'f',t:'Pre-loved, now yours',p:'Classic. It has been told all about you.',layout:'simple',title:'Pre-loved, now yours',to:'',
+  body:'It was loved before. Now it is your turn. Please treat it well; it has been told all about you.',sign:'Handle with love,',from:SHOP,items:'',code:''},
+ {id:'wardrobe',g:'f',t:'Greetings from my wardrobe',p:'Postcard. The item writes home.',layout:'postcard',title:'Greetings from my wardrobe',to:'Its new wardrobe',
+  body:'Your new item has moved out of my wardrobe and into yours. It says the view is better there. Thank you for giving it a second life!',sign:'Wish it well,',from:SHOP,items:'',code:''},
+ {id:'blocks',g:'g',t:'Block game gift code',p:'Blocky avatar, speech bubble and a big box for the code.',layout:'gift',title:'LEVEL UP!',to:'Jordan',
+  body:'Happy birthday! Here are 800 Robux to spend on whatever you like. Go build something awesome.',items:'Redeem at roblox.com/redeem\nNever share this code with anyone.',sign:'Have fun,',from:'Uncle Mike',code:'0000 0000 0000'},
+ {id:'taste',g:'f',t:'Excellent taste award',p:'Certificate. For spotting the find first.',layout:'cert',title:'Excellent Taste',to:'Our Buyer',
+  body:'For spotting a great find before anyone else did. The judges have reviewed your purchase and agree: you have excellent taste.',sign:'Head of the Judging Panel',from:SHOP,items:'',code:''}
+];
+const CFIELDS=['cLayout','cTitle','cTo','cBody','cItems','cSign','cFrom','cCode'];
+const CMAP={cLayout:'layout',cTitle:'title',cTo:'to',cBody:'body',cItems:'items',cSign:'sign',cFrom:'from',cCode:'code'};
+const CDEF={idea:'family',...strip(CARDS[0])};
+
+/* ---------- 2x3 gift tags ---------- */
+function tf(c,y,o={}){
+ const ff=o.ff||SANS,s=o.s||14,x0=o.x||16,x1=o.x1||184,gap=o.gap||28;
+ const one=(lab,lx,v,yy)=>T(x0,yy,lab,{s:9,b:1,ls:.5})+T(lx,yy,v,{s,ff,i:o.i,b:o.b,w:x1-lx})+`<rect x="${lx-2}" y="${yy+4}" width="${x1-lx+2}" height=".9"/>`;
+ return one('TO:',x0+24,c.to,y)+one('FROM:',x0+38,c.from,y+gap);
+}
+function orn(y,w=36,cx=100){const Y=(+y).toFixed(1);return `<path d="M${cx-12-w} ${Y}h${w}M${cx+12} ${Y}h${w}" stroke="#000" stroke-width="1"/><rect x="${cx-3.5}" y="${(y-3.5).toFixed(1)}" width="7" height="7" transform="rotate(45 ${cx} ${Y})"/>`}
+function tBlock(text,o,y0,lo){const b=block(text,o),y=y0+b.s*.8;return{svg:lines(b,lo.x||100,y,{...lo,w:o.w+4}),end:y+(b.L.length-1)*b.s*b.lh}}
+function tBody(c,y,yMax,o={}){const ff=o.ff||SANS,bb=block(c.body,{ff,wt:400,w:o.w||156,h:Math.max(12,yMax-y),max:o.max||13,min:8,lh:1.35});return lines(bb,o.cx||100,y+bb.s*.8,{ff,a:'middle',w:(o.w||156)+4})}
+const TAGSHAPE=`<path d="M34 8H166L192 34V286a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V34z" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="7" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="11" fill="none" stroke="#000" stroke-width=".8"/>`;
+const LEAF='0,0 6,-5 10,-11 14,-6 20,-11 26,-6 30,-11 34,-5 42,0 34,5 30,11 26,6 20,11 14,6 10,11 6,5';
+function tgHolly(c){
+ let o=TAGSHAPE;
+ for(const r of [200,-20])o+=`<g transform="translate(100 72) rotate(${r})"><polygon points="${LEAF}"/><path d="M5 0h33" stroke="#fff" stroke-width="1.3"/></g>`;
+ const B=[[94,74],[106,74],[100,64]];
+ for(const [x,y] of B)o+=`<circle cx="${x}" cy="${y}" r="5.5"/>`;
+ for(const [x,y] of B)o+=`<circle cx="${x-1.8}" cy="${y-1.8}" r="1.4" fill="#fff"/>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:62,max:30,min:14,lh:1.05},96,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+orn(t.end+14)+tBody(c,t.end+30,222,{ff:SERIF})+tf(c,244,{ff:SERIF,i:1,b:1,s:15});
+}
+function tgSnow(c){
+ let o=`<rect x="8" y="8" width="184" height="284" rx="10" fill="none" stroke="#000" stroke-width="2"/><rect x="13" y="13" width="174" height="274" rx="7" fill="none" stroke="#000" stroke-width=".8"/>`;
+ for(const [x,y,k] of [[40,44,.62],[100,36,.42],[160,44,.62],[70,72,.28],[130,72,.28]])o+=`<g transform="translate(${x-20*k} ${y-20*k}) scale(${k})" fill="none" stroke="#000" stroke-width="${(1.6/k).toFixed(2)}" stroke-linecap="round">${ICON.snow}</g>`;
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:84,max:38,min:16,lh:1},90,{ff:BLACK,wt:900,a:'middle'});
+ return o+t.svg+tBody(c,t.end+16,224)+tf(c,246);
+}
+function knit(){
+ let o=`<rect x="8" y="8" width="184" height="50"/>`;
+ for(let x=12,i=0;x<188;x+=8,i++)if(i%2===0)o+=`<rect x="${x}" y="12" width="4" height="4" fill="#fff"/>`;
+ let p='';for(let x=8,i=0;x<=192;x+=12,i++)p+=`${x},${i%2?34:22} `;
+ o+=`<polyline points="${p}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="miter"/>`;
+ for(let x=16;x<=184;x+=24)o+=`<rect x="${x-1.5}" y="40" width="3" height="13" fill="#fff"/><rect x="${x-6.5}" y="45" width="13" height="3" fill="#fff"/>`;
+ return o;
+}
+function tgSweater(c){
+ let o=`<rect x="8" y="8" width="184" height="284" fill="none" stroke="#000" stroke-width="2"/>`+knit()+`<g transform="translate(0 300) scale(1 -1)">${knit()}</g>`;
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:66,max:30,min:14,lh:1},72,{ff:BLACK,wt:900,a:'middle'});
+ return o+t.svg+tBody(c,t.end+14,180,{max:12.5})+tf(c,202,{s:13,gap:26});
+}
+function tgTree(c){
+ let o=`<rect x="8" y="8" width="184" height="284" rx="8" fill="none" stroke="#000" stroke-width="2"/>`;
+ o+=`<polygon points="100,36 74,70 126,70"/><polygon points="100,54 64,96 136,96"/><polygon points="100,76 52,126 148,126"/><rect x="93" y="126" width="14" height="12"/>`;
+ for(const [x,y] of [[94,62],[108,66],[84,88],[116,86],[100,92],[70,120],[96,114],[124,118],[110,104],[86,108]])o+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff"/>`;
+ o+=`<polygon points="${starPts(100,30,11,4.6,5)}" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:14,lh:1.05},154,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,226,{ff:SERIF})+tf(c,248,{ff:SERIF,i:1,b:1,s:15});
+}
+function tgGinger(c){
+ let o=`<rect x="10" y="10" width="180" height="280" rx="14" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 4"/>`;
+ const k='stroke="#000" stroke-linecap="round"',w='fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+ o+=`<circle cx="100" cy="42" r="18"/><path d="M68 78H132" ${k} stroke-width="20"/><path d="M100 68V104" ${k} stroke-width="34"/><path d="M92 110L78 134M108 110L122 134" ${k} stroke-width="20"/>`;
+ o+=`<circle cx="94" cy="39" r="2.4" fill="#fff"/><circle cx="106" cy="39" r="2.4" fill="#fff"/><path d="M93 47q7 6 14 0" ${w}/>`;
+ for(const y of [76,89,102])o+=`<circle cx="100" cy="${y}" r="2.8" fill="#fff"/>`;
+ o+=`<path d="M64 71l3 3.5-3 3.5 3 3.5-3 3.5M136 71l-3 3.5 3 3.5-3 3.5 3 3.5M75 126l9 5M125 126l-9 5" ${w}/>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:13,lh:1.05},156,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,226,{ff:SERIF})+tf(c,248,{ff:SERIF,i:1,b:1,s:15});
+}
+function hz(y){let p='';for(let x=-24;x<190;x+=16)p+=`<polygon points="${x},22 ${x+8},22 ${x+30},0 ${x+22},0"/>`;return `<svg x="10" y="${y}" width="180" height="22" viewBox="0 0 180 22">${p}</svg><rect x="10" y="${y}" width="180" height="22" fill="none" stroke="#000" stroke-width="1.5"/>`}
+function tgDno(c){
+ let o=`<rect x="5" y="5" width="190" height="290" fill="none" stroke="#000" stroke-width="2"/>`+hz(10)+hz(268);
+ const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:172,h:80,max:42,min:16,lh:.98},44,{ff:BLACK,wt:900,a:'middle'});
+ const ry=t.end+12;
+ o+=t.svg+`<rect x="20" y="${ry.toFixed(1)}" width="160" height="2.5"/>`;
+ const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:172,h:48,max:28,min:11,lh:1},ry+10,{ff:BLACK,wt:900,a:'middle'});
+ return o+b.svg+tf(c,218,{s:13,b:1,gap:26});
+}
+function tgSanta(c){
+ let o=`<rect x="6" y="6" width="188" height="288" fill="none" stroke="#000" stroke-width="2"/><rect x="6" y="6" width="188" height="30"/>`;
+ o+=T(100,27,up(c.title),{s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:176});
+ const sx=16,sy=50,sw=50,sh=62;
+ o+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}"/>`;
+ for(let x=sx+4;x<=sx+sw-3;x+=7)o+=`<circle cx="${x}" cy="${sy}" r="2.4" fill="#fff"/><circle cx="${x}" cy="${sy+sh}" r="2.4" fill="#fff"/>`;
+ for(let y=sy+4;y<=sy+sh-3;y+=7)o+=`<circle cx="${sx}" cy="${y}" r="2.4" fill="#fff"/><circle cx="${sx+sw}" cy="${y}" r="2.4" fill="#fff"/>`;
+ o+=`<rect x="${sx+5}" y="${sy+5}" width="${sw-10}" height="${sh-10}" fill="#fff"/><polygon points="${starPts(sx+sw/2,sy+26,12,5,5)}"/>`+T(sx+sw/2,sy+50,'XMAS',{s:8,b:1,a:'middle',ls:.5});
+ o+=`<circle cx="112" cy="80" r="26" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="112" cy="80" r="20" fill="none" stroke="#000" stroke-width=".8"/>`+T(112,75,'NORTH POLE',{s:6.5,b:1,a:'middle',w:34})+T(112,88,'DEC 24',{s:9,b:1,a:'middle'});
+ for(let i=0;i<4;i++){let d=`M142 ${68+i*8}`;for(let n=0;n<4;n++)d+='q3 -3 6 0t6 0';o+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.4"/>`}
+ return o+tBody(c,132,218,{ff:SERIF,w:164,max:15})+tf(c,240,{ff:SERIF,i:1,b:1,s:15});
+}
+function tgNice(c){
+ let o=`<rect x="6" y="6" width="188" height="288" fill="none" stroke="#000" stroke-width="4"/><rect x="13" y="13" width="174" height="274" fill="none" stroke="#000" stroke-width="1"/>`;
+ for(const [x,y] of [[13,13],[187,13],[13,287],[187,287]])o+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})"/>`;
+ o+=`<polygon points="${starPts(100,62,34,28,20)}"/><circle cx="100" cy="62" r="24" fill="#fff"/><circle cx="100" cy="62" r="21" fill="none" stroke="#000" stroke-width="1"/>`;
+ o+=T(100,53,'SANTA',{s:6,b:1,a:'middle',ls:1})+T(100,67,'NICE',{s:13,ff:BLACK,wt:900,a:'middle'})+T(100,77,'APPROVED',{s:6,b:1,a:'middle',ls:.6});
+ const t=tBlock(c.title,{ff:SERIF,wt:700,w:160,h:30,max:24,min:13,lh:1.05},108,{ff:SERIF,b:1,a:'middle'});
+ const y=Math.round(t.end+14);
+ o+=t.svg+`<rect x="30" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/><path d="M32.5 ${y+6.5}l3.5 3.5 7-9" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`+T(48,y+11,'NICE',{s:11,b:1});
+ o+=`<rect x="102" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/>`+T(120,y+11,'NAUGHTY',{s:11,b:1});
+ return o+tBody(c,y+30,226,{ff:SERIF,w:150})+tf(c,248,{ff:SERIF,i:1,b:1,s:15,x:20,x1:180});
+}
+function tgPost(c){
+ let o=`<rect x="4" y="4" width="192" height="292" rx="3" fill="none" stroke="#000" stroke-width="1.6"/>`;
+ o+=T(12,18,'FROM:',{s:7,b:1})+T(12,31,up(c.from),{s:11,b:1,w:118})+`<rect x="136" y="10" width="1.2" height="28"/>`;
+ o+=T(188,21,'1 OF 1',{s:9,b:1,a:'end'})+T(188,36,'DEC 25',{s:13,b:1,a:'end'});
+ o+=`<rect x="4" y="44" width="192" height="1.6"/>`+T(12,58,'SHIP TO:',{s:8,b:1})+T(12,84,up(c.to),{s:22,b:1,w:176});
+ o+=`<rect x="4" y="94" width="192" height="3"/><rect x="10" y="104" width="54" height="54"/>`+T(37,148,'1',{s:46,b:1,a:'middle',f:'#fff'});
+ o+=T(72,114,'ROUTE',{s:7,b:1})+T(72,136,'NP 12-25',{s:19,b:1,w:116})+T(72,148,'DO NOT OPEN UNTIL',{s:7})+T(72,158,'CHRISTMAS MORNING',{s:8,b:1,w:116});
+ o+=`<rect x="4" y="166" width="192" height="24"/>`+T(12,183,up(c.title),{s:12,b:1,f:'#fff',w:176});
+ o+=`<svg x="12" y="198" width="176" height="40" viewBox="0 0 400 62" preserveAspectRatio="none">${bars(hash(c.to+'|'+c.from))}</svg>`;
+ o+=T(12,250,'TRACKING #: NP 1225 '+now.getFullYear(),{s:8,b:1,w:176})+`<rect x="4" y="256" width="192" height="1.2"/>`;
+ const bb=block('CONTENTS: '+c.body,{ff:SANS,wt:700,w:176,h:30,max:9,min:6.5,lh:1.3});
+ return o+lines(bb,12,268+bb.s*.6,{b:1,w:176});
+}
+function tgElf(c){
+ let o=`<rect x="8" y="8" width="184" height="284" rx="6" fill="none" stroke="#000" stroke-width="2"/>`;
+ o+=`<g transform="rotate(-8 100 76)"><circle cx="100" cy="76" r="48" fill="none" stroke="#000" stroke-width="3"/><circle cx="100" cy="76" r="41" fill="none" stroke="#000" stroke-width="1.2"/>`+
+  T(100,53,'NORTH POLE QC',{s:6.5,b:1,a:'middle',ls:.8,w:60})+`<rect x="46" y="64" width="108" height="25"/>`+T(100,83,'INSPECTED',{s:16,ff:BLACK,wt:900,a:'middle',f:'#fff',w:98})+T(100,106,'ELF NO. 47',{s:9,b:1,a:'middle',ls:.5})+`</g>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:24,min:13,lh:1.05},144,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,226,{max:12.5})+tf(c,248);
+}
+const TAGS=[
+ {id:'holly',g:'c',t:'Holly classic',p:'Tag shape, holly sprig, serif script.',title:'Merry Christmas',body:'Wishing you a season full of warmth, cheer and very good cookies.'},
+ {id:'snow',g:'c',t:'Let it snow',p:'Big letters under falling snowflakes.',title:'Let it snow',body:'Stay cozy, stay warm, and open this one first.'},
+ {id:'sweater',g:'c',t:'Ugly sweater',p:'Knit bands top and bottom.',title:'Happy Holidays',body:'Ugly sweater not included. This year.'},
+ {id:'tree',g:'c',t:'Christmas tree',p:'Ornamented tree with a star on top.',title:'Merry & Bright',body:'Found under the tree. Shake gently, guess wildly.'},
+ {id:'ginger',g:'c',t:'Gingerbread',p:'Iced cookie inside a cookie-cutter edge.',title:'Baked with love',body:'Fresh from the North Pole bakery. Open before Santa eats it.'},
+ {id:'dno',g:'f',t:'Do not open',p:'Hazard stripes. No peeking until the 25th.',title:'Do not open',body:'Until Dec 25'},
+ {id:'santa',g:'f',t:'Santa special delivery',p:'Stamp, postmark and a note from the big guy.',title:'Special delivery',body:'From the desk of Santa Claus. Checked twice. You made the Nice List this year.'},
+ {id:'nice',g:'f',t:'Nice list certified',p:'Official seal and one very ticked box.',title:'Certified Nice',body:'Verified by Santa and checked twice. Coal request denied.'},
+ {id:'post',g:'f',t:'Sleigh Post mini',p:'A tiny shipping label to match the 4×6s.',title:'Sleigh Post Priority',body:'One gift, wrapped with questionable skill.'},
+ {id:'elf',g:'f',t:'Elf inspected',p:'Rubber stamp from quality control.',title:'Wrapped by elves',body:'Wrapping quality: A+. Tape used: excessive. Peeking: strictly forbidden.'}
+];
+const TL={holly:tgHolly,snow:tgSnow,sweater:tgSweater,tree:tgTree,ginger:tgGinger,dno:tgDno,santa:tgSanta,nice:tgNice,post:tgPost,elf:tgElf};
+const tagOf=i=>({layout:i.id,title:i.title,body:i.body});
+const TDEF={to:'Grandma',from:'The Kids',idea:'holly',orient:'v',...tagOf(TAGS[0])};
+const TMAP={tLayout:'layout',tOrient:'orient',tTo:'to',tFrom:'from',tTitle:'title',tBody:'body'};
+
+/* ---------- horizontal 3x2 tags ---------- */
+const tagDims=()=>ts.orient==='h'?[3,2]:[2,3];
+function setPage(){const t=mode==='tags',[w,h]=tagDims();$('pgsz').textContent=t?`@media print{@page{size:${w}in ${h}in;margin:0}#pr svg{width:${w}in!important;height:${h}in!important}}`:''}
+const flake=(x,y,k)=>`<g transform="translate(${x-20*k} ${y-20*k}) scale(${k})" fill="none" stroke="#000" stroke-width="${(1.6/k).toFixed(2)}" stroke-linecap="round">${ICON.snow}</g>`;
+function hollyArt(){
+ let o='';for(const r of [200,-20])o+=`<g transform="translate(100 72) rotate(${r})"><polygon points="${LEAF}"/><path d="M5 0h33" stroke="#fff" stroke-width="1.3"/></g>`;
+ const B=[[94,74],[106,74],[100,64]];
+ for(const [x,y] of B)o+=`<circle cx="${x}" cy="${y}" r="5.5"/>`;
+ for(const [x,y] of B)o+=`<circle cx="${x-1.8}" cy="${y-1.8}" r="1.4" fill="#fff"/>`;
+ return o;
+}
+function treeArt(){
+ let o=`<polygon points="100,36 74,70 126,70"/><polygon points="100,54 64,96 136,96"/><polygon points="100,76 52,126 148,126"/><rect x="93" y="126" width="14" height="12"/>`;
+ for(const [x,y] of [[94,62],[108,66],[84,88],[116,86],[100,92],[70,120],[96,114],[124,118],[110,104],[86,108]])o+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff"/>`;
+ return o+`<polygon points="${starPts(100,30,11,4.6,5)}" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>`;
+}
+function gingerArt(){
+ const k='stroke="#000" stroke-linecap="round"',w='fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+ let o=`<circle cx="100" cy="42" r="18"/><path d="M68 78H132" ${k} stroke-width="20"/><path d="M100 68V104" ${k} stroke-width="34"/><path d="M92 110L78 134M108 110L122 134" ${k} stroke-width="20"/>`;
+ o+=`<circle cx="94" cy="39" r="2.4" fill="#fff"/><circle cx="106" cy="39" r="2.4" fill="#fff"/><path d="M93 47q7 6 14 0" ${w}/>`;
+ for(const y of [76,89,102])o+=`<circle cx="100" cy="${y}" r="2.8" fill="#fff"/>`;
+ return o+`<path d="M64 71l3 3.5-3 3.5 3 3.5-3 3.5M136 71l-3 3.5 3 3.5-3 3.5 3 3.5M75 126l9 5M125 126l-9 5" ${w}/>`;
+}
+function elfStamp(){
+ return `<g transform="rotate(-8 100 76)"><circle cx="100" cy="76" r="48" fill="none" stroke="#000" stroke-width="3"/><circle cx="100" cy="76" r="41" fill="none" stroke="#000" stroke-width="1.2"/>`+
+  T(100,53,'NORTH POLE QC',{s:6.5,b:1,a:'middle',ls:.8,w:60})+`<rect x="46" y="64" width="108" height="25"/>`+T(100,83,'INSPECTED',{s:16,ff:BLACK,wt:900,a:'middle',f:'#fff',w:98})+T(100,106,'ELF NO. 47',{s:9,b:1,a:'middle',ls:.5})+`</g>`;
+}
+function santaArt(sx,sy){
+ const sw=50,sh=62,px=sx+96,py=sy+30;
+ let o=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}"/>`;
+ for(let x=sx+4;x<=sx+sw-3;x+=7)o+=`<circle cx="${x}" cy="${sy}" r="2.4" fill="#fff"/><circle cx="${x}" cy="${sy+sh}" r="2.4" fill="#fff"/>`;
+ for(let y=sy+4;y<=sy+sh-3;y+=7)o+=`<circle cx="${sx}" cy="${y}" r="2.4" fill="#fff"/><circle cx="${sx+sw}" cy="${y}" r="2.4" fill="#fff"/>`;
+ o+=`<rect x="${sx+5}" y="${sy+5}" width="${sw-10}" height="${sh-10}" fill="#fff"/><polygon points="${starPts(sx+sw/2,sy+26,12,5,5)}"/>`+T(sx+sw/2,sy+50,'XMAS',{s:8,b:1,a:'middle',ls:.5});
+ o+=`<circle cx="${px}" cy="${py}" r="26" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="${px}" cy="${py}" r="20" fill="none" stroke="#000" stroke-width=".8"/>`+T(px,py-5,'NORTH POLE',{s:6.5,b:1,a:'middle',w:34})+T(px,py+8,'DEC 24',{s:9,b:1,a:'middle'});
+ for(let i=0;i<4;i++){let d=`M${px+30} ${py-12+i*8}`;for(let n=0;n<2;n++)d+='q3 -3 6 0t6 0';o+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.4"/>`}
+ return o;
+}
+function hz2(y,x,w,h){let p='';for(let a=-h-8;a<w+h;a+=16)p+=`<polygon points="${a},${h} ${a+8},${h} ${a+8+h},0 ${a+h},0"/>`;return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${p}</svg><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-width="1.5"/>`}
+/* a right-hand text column: headline, body, To and From */
+function lCol(c,x0,x1,o={}){
+ const cx=(x0+x1)/2,w=x1-x0-8,bk=o.black;
+ const t=tBlock(c.title,{ff:bk?BLACK:SERIF,it:bk?0:1,wt:bk?900:700,w,h:o.th||30,max:o.tmax||24,min:12,lh:bk?1:1.05},o.y0||28,bk?{ff:BLACK,wt:900,a:'middle',x:cx}:{ff:SERIF,i:1,b:1,a:'middle',x:cx});
+ let s=t.svg,y=t.end+12;
+ if(o.orn){s+=orn(y+2,30,cx);y+=18}
+ s+=tBody(c,y,128,{ff:bk||o.sans?SANS:SERIF,w:w-6,cx,max:12});
+ return s+tf(c,150,o.script?{ff:SERIF,i:1,b:1,s:14,x:x0,x1,gap:26}:{s:13,x:x0,x1,gap:26});
+}
+function lhHolly(c){
+ const o=`<path d="M34 8H286a6 6 0 0 1 6 6V186a6 6 0 0 1-6 6H34L8 166V34z" fill="none" stroke="#000" stroke-width="2"/><circle cx="26" cy="100" r="7" fill="none" stroke="#000" stroke-width="2"/><circle cx="26" cy="100" r="11" fill="none" stroke="#000" stroke-width=".8"/>`;
+ return o+`<g transform="translate(86 100) translate(-100 -66)">${hollyArt()}</g>`+lCol(c,134,284,{orn:1,script:1});
+}
+function lhSnow(c){
+ let o=`<rect x="8" y="8" width="284" height="184" rx="10" fill="none" stroke="#000" stroke-width="2"/><rect x="13" y="13" width="274" height="174" rx="7" fill="none" stroke="#000" stroke-width=".8"/>`;
+ for(const [x,y,k] of [[30,32,.45],[270,32,.45],[30,168,.35],[270,168,.35],[150,22,.25]])o+=flake(x,y,k);
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:200,h:48,max:40,min:16,lh:1},34,{ff:BLACK,wt:900,a:'middle',x:150});
+ return o+t.svg+tBody(c,t.end+12,128,{w:200,cx:150,max:12.5})+tf(c,150,{s:13,x:50,x1:250,gap:26});
+}
+function lhSweater(c){
+ const o=`<rect x="8" y="8" width="284" height="184" fill="none" stroke="#000" stroke-width="2"/><g transform="matrix(0 -1 1 0 0 200)">${knit()}</g><g transform="matrix(0 -1 -1 0 300 200)">${knit()}</g>`;
+ return o+lCol(c,66,234,{black:1,tmax:28,th:56,y0:22});
+}
+function lhTree(c){
+ return `<rect x="8" y="8" width="284" height="184" rx="8" fill="none" stroke="#000" stroke-width="2"/><g transform="translate(80 100) scale(1.1) translate(-100 -79)">${treeArt()}</g>`+lCol(c,140,284,{script:1});
+}
+function lhGinger(c){
+ return `<rect x="10" y="10" width="280" height="180" rx="14" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 4"/><g transform="translate(80 100) scale(1.1) translate(-100 -84)">${gingerArt()}</g>`+lCol(c,140,284,{script:1});
+}
+function lhDno(c){
+ let o=`<rect x="5" y="5" width="290" height="190" fill="none" stroke="#000" stroke-width="2"/>`+hz2(10,10,280,16)+hz2(174,10,280,16);
+ const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:268,h:46,max:40,min:14,lh:.98},38,{ff:BLACK,wt:900,a:'middle',x:150});
+ const ry=t.end+10;
+ o+=t.svg+`<rect x="30" y="${ry.toFixed(1)}" width="240" height="2.5"/>`;
+ const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:268,h:30,max:26,min:10,lh:1},ry+8,{ff:BLACK,wt:900,a:'middle',x:150});
+ return o+b.svg+tf(c,138,{s:12,b:1,gap:24,x:30,x1:270});
+}
+function lhSanta(c){
+ let o=`<rect x="6" y="6" width="288" height="188" fill="none" stroke="#000" stroke-width="2"/><rect x="6" y="6" width="288" height="28"/>`;
+ o+=T(150,26,up(c.title),{s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:270})+santaArt(16,44);
+ return o+tBody(c,46,130,{ff:SERIF,w:116,cx:226,max:13})+tf(c,150,{ff:SERIF,i:1,b:1,s:14,x:16,x1:284,gap:26});
+}
+function lhNice(c){
+ let o=`<rect x="6" y="6" width="288" height="188" fill="none" stroke="#000" stroke-width="4"/><rect x="13" y="13" width="274" height="174" fill="none" stroke="#000" stroke-width="1"/>`;
+ for(const [x,y] of [[13,13],[287,13],[13,187],[287,187]])o+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})"/>`;
+ o+=`<polygon points="${starPts(64,100,40,33,20)}"/><circle cx="64" cy="100" r="28" fill="#fff"/><circle cx="64" cy="100" r="25" fill="none" stroke="#000" stroke-width="1"/>`;
+ o+=T(64,89,'SANTA',{s:6.5,b:1,a:'middle',ls:1})+T(64,106,'NICE',{s:15,ff:BLACK,wt:900,a:'middle'})+T(64,117,'APPROVED',{s:6.5,b:1,a:'middle',ls:.6});
+ const t=tBlock(c.title,{ff:SERIF,wt:700,w:156,h:30,max:22,min:12,lh:1.05},26,{ff:SERIF,b:1,a:'middle',x:198});
+ const y=Math.round(t.end+12),bx=x=>`<rect x="${x}" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/>`;
+ o+=t.svg+bx(130)+`<path d="M132.5 ${y+6.5}l3.5 3.5 7-9" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`+T(148,y+11,'NICE',{s:11,b:1})+bx(200)+T(218,y+11,'NAUGHTY',{s:11,b:1});
+ return o+tBody(c,y+28,130,{ff:SERIF,w:150,cx:198,max:12})+tf(c,150,{ff:SERIF,i:1,b:1,s:14,x:116,x1:280,gap:26});
+}
+function lhPost(c){
+ let o=`<rect x="4" y="4" width="292" height="192" rx="3" fill="none" stroke="#000" stroke-width="1.6"/>`;
+ o+=T(12,16,'FROM:',{s:7,b:1})+T(12,29,up(c.from),{s:10,b:1,w:150})+`<rect x="170" y="9" width="1.2" height="25"/>`;
+ o+=T(288,19,'1 OF 1',{s:8,b:1,a:'end'})+T(288,33,'DEC 25',{s:12,b:1,a:'end'});
+ o+=`<rect x="4" y="38" width="292" height="1.6"/>`+T(12,50,'SHIP TO:',{s:7,b:1})+T(12,74,up(c.to),{s:20,b:1,w:226});
+ o+=`<rect x="248" y="43" width="38" height="38"/>`+T(267,75,'1',{s:32,b:1,a:'middle',f:'#fff'});
+ o+=`<rect x="4" y="86" width="292" height="2.5"/><rect x="4" y="94" width="292" height="20"/>`+T(12,108,up(c.title),{s:11,b:1,f:'#fff',w:276});
+ o+=`<svg x="12" y="120" width="180" height="38" viewBox="0 0 400 62" preserveAspectRatio="none">${bars(hash(c.to+'|'+c.from))}</svg>`;
+ o+=T(204,128,'ROUTE',{s:6,b:1})+T(204,144,'NP 12-25',{s:15,b:1,w:84})+T(204,152,'DO NOT OPEN UNTIL',{s:6})+T(204,160,'CHRISTMAS MORNING',{s:7,b:1,w:84});
+ o+=T(12,170,'TRACKING #: NP 1225 '+now.getFullYear(),{s:7,b:1,w:276})+`<rect x="4" y="174" width="292" height="1.2"/>`;
+ const bb=block('CONTENTS: '+c.body,{ff:SANS,wt:700,w:276,h:16,max:8,min:6,lh:1.25});
+ return o+lines(bb,12,182+bb.s*.6,{b:1,w:276});
+}
+function lhElf(c){
+ return `<rect x="8" y="8" width="284" height="184" rx="6" fill="none" stroke="#000" stroke-width="2"/><g transform="translate(-20 24)">${elfStamp()}</g>`+lCol(c,140,284,{sans:1});
+}
+const TLH={holly:lhHolly,snow:lhSnow,sweater:lhSweater,tree:lhTree,ginger:lhGinger,dno:lhDno,santa:lhSanta,nice:lhNice,post:lhPost,elf:lhElf};
+function tagSVG(c,main){
+ const h=c.orient==='h',W=h?300:200,H=h?200:300,draw=h?(TLH[c.layout]||lhHolly):(TL[c.layout]||tgHolly);
+ return `<svg${main?' id="lab"':''}${h?' class="land"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${SANS}" fill="#000"${main?' role="img" aria-label="Gift tag preview"':' aria-hidden="true"'}><rect width="${W}" height="${H}" fill="#fff"/>${draw(c)}</svg>`;
+}
+
+/* ---------- state ---------- */
+const KEY='xmas-label-v1',CKEY='thanks-card-v2',MKEY='print-mode-v1',TKEY='gift-tag-v1';
+const load=(k,d)=>{try{const s=JSON.parse(localStorage.getItem(k)||'null');return s&&typeof s==='object'?{...d,...s}:{...d}}catch(e){return{...d}}};
+let st=load(KEY,{...DEF,stickers:[...DEF.stickers]});
+if(!Array.isArray(st.stickers))st.stickers=[...DEF.stickers];
+let cs=load(CKEY,CDEF);
+let ts=load(TKEY,TDEF);
+let mode='labels';
+try{mode=localStorage.getItem(MKEY)||'labels'}catch(e){}
+if(location.hash==='#thank-you')mode='cards';else if(location.hash==='#labels')mode='labels';else if(location.hash==='#tags')mode='tags';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(CKEY,JSON.stringify(cs.layout==='gift'?{...cs,code:''}:cs));localStorage.setItem(TKEY,JSON.stringify(ts));localStorage.setItem(MKEY,mode)}catch(e){}};
+const msg=t=>{$('msg').textContent=t};
+
+/* ---------- drawing helpers ---------- */
+function hash(s){let h=7;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%2147483647;return h||7}
+function rng(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function wrap(s,n){const L=['',''];let i=0;for(const w of String(s).split(/\s+/).filter(Boolean)){if(i===0&&L[0]&&(L[0]+' '+w).length>n)i=1;L[i]=L[i]?L[i]+' '+w:w}return L}
+function T(x,y,txt,o={}){return `<text x="${x}" y="${y}" font-size="${o.s||11}"${o.ff?` font-family="${o.ff}"`:''}${o.b?' font-weight="700"':''}${o.wt?` font-weight="${o.wt}"`:''}${o.a?` text-anchor="${o.a}"`:''}${o.w?` data-w="${o.w}"`:''}${o.f?` fill="${o.f}"`:''}${o.i?' font-style="italic"':''}${o.ls?` letter-spacing="${o.ls}"`:''}>${esc(txt)}</text>`}
+function FP(y,k,v){return `<text x="14" y="${y}" font-size="9.5" data-w="372"><tspan font-weight="700">${esc(k)}</tspan> ${esc(v)}</text>`}
+function bars(seed){const r=rng(seed);let x=24,o='';while(x<376){const bw=1+Math.floor(r()*3);if(r()<.55)o+=`<rect x="${x}" y="0" width="${bw}" height="62"/>`;x+=bw+1}return o}
+const MC=document.createElement('canvas').getContext('2d');
+function mw(t,s,ff,wt,it){MC.font=`${it?'italic ':''}${wt||400} ${s}px ${ff}`;return MC.measureText(t).width}
+function wrapPx(text,s,ff,wt,it,maxW){
+ const out=[];
+ for(const para of String(text||'').split('\n')){
+  const words=para.split(/\s+/).filter(Boolean);let line='';
+  if(!words.length){out.push('');continue}
+  for(const w of words){const t=line?line+' '+w:w;if(line&&mw(t,s,ff,wt,it)>maxW){out.push(line);line=w}else line=t}
+  out.push(line);
+ }
+ return out;
+}
+function block(text,o){
+ const lh=o.lh||1.35;
+ for(let s=o.max;s>=o.min;s-=.5){const L=wrapPx(text,s,o.ff,o.wt,o.it,o.w);if(L.length*s*lh<=o.h)return{s,L,lh}}
+ const L=wrapPx(text,o.min,o.ff,o.wt,o.it,o.w);return{s:o.min,L:L.slice(0,Math.max(1,Math.floor(o.h/(o.min*lh)))),lh};
+}
+function lines(b,x,y,o){return b.L.map((l,i)=>T(x,(y+i*b.s*b.lh).toFixed(1),l,{...o,s:b.s,w:o.w})).join('')}
+function starPts(cx,cy,R,r,n){let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,d=i%2?r:R;p.push((cx+d*Math.cos(a)).toFixed(1)+','+(cy+d*Math.sin(a)).toFixed(1))}return p.join(' ')}
+const heart=(cx,cy,sc,attrs)=>`<g transform="translate(${cx-20*sc} ${cy-20*sc}) scale(${sc})" ${attrs}>${ICON.heart}</g>`;
+
+function code2d(x,y,seed){
+ const r=rng(seed);let o='';const cx=x+42,cy=y+42;
+ for(let row=0;row<13;row++)for(let c=0;c<13;c++){
+  const px=x+5+c*6.1+(row%2)*3,py=y+5+row*6.2;
+  if(Math.hypot(px-cx,py-cy)<18)continue;
+  if(r()<.52)o+=`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="4.2" height="4.2"/>`;
+ }
+ return o+`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="${cx}" cy="${cy}" r="8.5" fill="none" stroke="#000" stroke-width="2.6"/><circle cx="${cx}" cy="${cy}" r="3"/>`;
+}
+const open=(main,label)=>`<svg${main?' id="lab"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" font-family="${SANS}" fill="#000"${main?` role="img" aria-label="${label}"`:' aria-hidden="true"'}><rect width="400" height="600" fill="#fff"/>`;
+
+function labelSVG(s,main){
+ const sv=SERV.find(x=>x.k===s.service)||SERV[0];
+ const picks=STK.filter(x=>s.stickers.includes(x.id)).slice(0,4);
+ const tw=picks.length?390/picks.length:390;
+ const tiles=picks.map((p,i)=>{
+  const x0=5+i*tw,cx=x0+tw/2,[l1,l2]=wrap(p.s,tw>120?26:19);
+  return (i?`<rect x="${x0-1}" y="482" width="2" height="66"/>`:'')+
+  `<g transform="translate(${(cx-16).toFixed(1)} 482) scale(.8)" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ICON[p.ic]}</g>`+
+  T(cx.toFixed(1),526,p.h,{s:10,b:1,a:'middle',w:tw-8})+T(cx.toFixed(1),537,l1,{s:8.5,a:'middle',w:tw-8})+T(cx.toFixed(1),547,l2,{s:8.5,a:'middle',w:tw-8});
+ }).join('');
+ return open(main,'Shipping label preview')+`
+<rect x="5" y="5" width="390" height="590" rx="5" fill="none" stroke="#000" stroke-width="2"/>
+${T(14,27,'FROM:',{s:9,b:1})}${T(14,43,up(s.frName),{s:12.5,b:1,w:236})}${T(14,57,up(s.frL2),{s:10.5,w:236})}${T(14,71,up(s.frA1),{s:10.5,w:236})}${T(14,85,up(s.frA2),{s:10.5,w:236})}
+<rect x="261" y="14" width="1.5" height="76"/>
+${T(386,36,up(s.weight),{s:19,b:1,a:'end',w:116})}${T(386,53,'1 OF 1',{s:12,b:1,a:'end'})}${T(386,69,'DIMS '+up(s.dims),{s:9.5,a:'end',w:116})}${T(386,84,'DELIVER BY '+up(s.deliver),{s:9.5,b:1,a:'end',w:116})}
+<rect x="5" y="95" width="390" height="2"/>
+${T(14,118,'SHIP',{s:11,b:1})}${T(14,131,'TO:',{s:11,b:1})}
+${T(48,157,up(s.toName),{s:30,b:1,w:338})}${T(48,179,s.toL2,{s:14,i:1,w:338})}${T(48,205,up(s.toA1),{s:18,b:1,w:338})}${T(48,228,up(s.toA2),{s:18,b:1,w:338})}
+<rect x="5" y="238" width="390" height="4"/>
+<rect x="14" y="251" width="84" height="84"/>${T(56,316,sv.k,{s:68,b:1,a:'middle',f:'#fff'})}
+${code2d(108,251,hash(s.track+s.route))}
+${T(206,264,'ROUTE',{s:9,b:1})}${T(206,299,up(s.route),{s:34,b:1,w:180})}${T(206,318,'DO NOT OPEN UNTIL',{s:9.5})}${T(206,333,up(s.until),{s:12,b:1,w:180})}
+<rect x="5" y="344" width="390" height="40"/>
+${T(16,370,sv.name,{s:16,b:1,f:'#fff',w:232})}${T(384,370,up(s.bill),{s:9.5,b:1,a:'end',f:'#fff',w:126})}
+${T(14,402,'TRACKING #: '+up(s.track),{s:12.5,b:1,w:372})}
+<svg${main?' class="bc"':''} x="14" y="409" width="372" height="62" viewBox="0 0 400 62" preserveAspectRatio="none">${main?'':bars(hash(s.code))}</svg>
+<rect x="5" y="477" width="390" height="2"/>
+${tiles}
+<rect x="5" y="552" width="390" height="2"/>
+${FP(566,'CONTENTS:',s.contents+'.  DECLARED VALUE: '+s.value)}${FP(578,'POSTAGE PAID:',s.postage)}${FP(590,'SIGNATURE REQUIRED:',s.sign)}
+</svg>`;
+}
+
+/* ---------- card layouts ---------- */
+function cardSimple(c){
+ let o=`<rect x="14" y="14" width="372" height="572" fill="none" stroke="#000" stroke-width="1.6"/><rect x="21" y="21" width="358" height="558" fill="none" stroke="#000" stroke-width=".8"/>`;
+ const cx=200,cy=104,R=52;
+ const P=d=>[cx+R*Math.cos(d*Math.PI/180),cy+R*Math.sin(d*Math.PI/180)];
+ const [ax,ay]=P(200),[bx,by]=P(-20);
+ o+=`<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}A${R} ${R} 0 1 0 ${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="#000" stroke-width="1.6"/>`;
+ for(const side of [-1,1])for(let k=0;k<7;k++){
+  const d=side<0?200-k*15:-20+k*15,[x,y]=P(d);
+  const rot=d+90+(side<0?22:-22);
+  o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9.5" ry="3.8" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+ }
+ o+=heart(cx,cy+4,.95,'fill="#000"');
+ const tb=block(c.title,{ff:SERIF,it:1,wt:400,w:330,h:104,max:46,min:24,lh:1.08});
+ let y=196+tb.s*.8;
+ o+=lines(tb,200,y,{ff:SERIF,i:1,a:'middle',w:330});
+ y+=(tb.L.length-1)*tb.s*tb.lh+26;
+ o+=`<path d="M146 ${y}h42M212 ${y}h42" stroke="#000" stroke-width="1.2"/><rect x="195.5" y="${y-4.5}" width="9" height="9" transform="rotate(45 200 ${y})"/>`;
+ y+=34;
+ if(c.to){o+=T(200,y,'Dear '+c.to+',',{s:17,ff:SERIF,i:1,a:'middle',w:320});y+=30}
+ const bb=block(c.body,{ff:SERIF,wt:400,w:316,h:494-y,max:17,min:11,lh:1.5});
+ o+=lines(bb,200,y+bb.s*.3,{ff:SERIF,a:'middle',w:330});
+ o+=T(200,524,c.sign,{s:15,ff:SERIF,i:1,a:'middle',w:330})+T(200,558,c.from,{s:26,ff:SERIF,i:1,b:1,a:'middle',w:330});
+ return o;
+}
+function cardPostcard(c){
+ let o=`<rect x="10" y="10" width="380" height="580" fill="none" stroke="#000" stroke-width="2"/>`;
+ const sx=290,sy=24,sw=86,sh=104;
+ o+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}"/>`;
+ for(let x=sx+5;x<=sx+sw-4;x+=10.5)o+=`<circle cx="${x.toFixed(1)}" cy="${sy}" r="3.6" fill="#fff"/><circle cx="${x.toFixed(1)}" cy="${sy+sh}" r="3.6" fill="#fff"/>`;
+ for(let y=sy+6;y<=sy+sh-4;y+=10.5)o+=`<circle cx="${sx}" cy="${y.toFixed(1)}" r="3.6" fill="#fff"/><circle cx="${sx+sw}" cy="${y.toFixed(1)}" r="3.6" fill="#fff"/>`;
+ o+=`<rect x="${sx+8}" y="${sy+8}" width="${sw-16}" height="${sh-16}" fill="#fff"/><rect x="${sx+12}" y="${sy+12}" width="${sw-24}" height="${sh-24}" fill="none" stroke="#000" stroke-width="1"/>`;
+ o+=T(sx+sw/2,sy+29,'FOREVER',{s:9,b:1,a:'middle',ls:1.5})+heart(sx+sw/2,sy+62,.85,'fill="#000"');
+ o+=`<circle cx="262" cy="110" r="33" fill="#fff" stroke="#000" stroke-width="2.2"/><circle cx="262" cy="110" r="26" fill="none" stroke="#000" stroke-width="1"/>`;
+ o+=T(262,103,'MAILED',{s:8,b:1,a:'middle',ls:1})+T(262,114,'WITH LOVE',{s:8,b:1,a:'middle'})+T(262,125,TODAYS,{s:8,a:'middle'});
+ for(let i=0;i<4;i++){let d=`M298 ${108+i*7}`;for(let x=298;x<378;x+=12)d+=`q3 -4 6 0t6 0`;o+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.6"/>`}
+ const tb=block(c.title,{ff:SERIF,it:1,wt:700,w:196,h:150,max:44,min:20,lh:1.05});
+ o+=lines(tb,26,30+tb.s*.85,{ff:SERIF,i:1,b:1,w:198});
+ o+=`<rect x="26" y="186" width="348" height="2"/>`;
+ const bb=block(c.body,{ff:SERIF,wt:400,w:348,h:234,max:21,min:11,lh:1.5});
+ o+=lines(bb,26,206+bb.s,{ff:SERIF,w:348});
+ o+=T(374,462,c.sign,{s:15,ff:SERIF,i:1,a:'end',w:348})+T(374,492,c.from,{s:24,ff:SERIF,i:1,b:1,a:'end',w:348});
+ o+=T(26,530,'TO:',{s:11,b:1})+T(62,530,c.to,{s:17,b:1,w:312});
+ o+=`<rect x="60" y="537" width="314" height="1.2"/><rect x="60" y="558" width="314" height="1.2"/><rect x="60" y="578" width="314" height="1.2"/>`;
+ return o;
+}
+function cardCert(c){
+ let o=`<rect x="10" y="10" width="380" height="580" fill="none" stroke="#000" stroke-width="5"/><rect x="22" y="22" width="356" height="556" fill="none" stroke="#000" stroke-width="1.4"/>`;
+ for(const [x,y] of [[22,22],[378,22],[22,578],[378,578]])o+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" transform="rotate(45 ${x} ${y})"/>`;
+ o+=T(200,70,'CERTIFICATE OF',{s:13,ff:SERIF,b:1,a:'middle',ls:5});
+ const tb=block(c.title,{ff:SERIF,wt:700,w:320,h:96,max:40,min:20,lh:1.1});
+ let y=96+tb.s*.85;
+ o+=lines(tb,200,y,{ff:SERIF,b:1,a:'middle',w:330});
+ y+=(tb.L.length-1)*tb.s*tb.lh+22;
+ o+=`<path d="M120 ${y}h68M212 ${y}h68" stroke="#000" stroke-width="1.2"/><rect x="195.5" y="${y-4.5}" width="9" height="9" transform="rotate(45 200 ${y})"/>`;
+ y+=32;
+ o+=T(200,y,'proudly presented to',{s:14,ff:SERIF,i:1,a:'middle'});
+ y+=42;
+ o+=T(200,y,c.to,{s:32,ff:SERIF,i:1,b:1,a:'middle',w:320})+`<rect x="60" y="${y+10}" width="280" height="1.4"/>`;
+ y+=40;
+ const bb=block(c.body,{ff:SERIF,wt:400,w:310,h:438-y,max:18,min:10.5,lh:1.45});
+ o+=lines(bb,200,y+bb.s*.4,{ff:SERIF,a:'middle',w:320});
+ o+=`<path d="M94 500l-14 62 16-10 10 16 8-62zM126 500l14 62-16-10-10 16-8-62z"/>`;
+ o+=`<polygon points="${starPts(110,488,46,39,24)}"/><circle cx="110" cy="488" r="33" fill="#fff"/><circle cx="110" cy="488" r="29" fill="none" stroke="#000" stroke-width="1.4"/>`;
+ o+=`<polygon points="${starPts(110,470,7,3,5)}"/>`+T(110,492,'OFFICIAL',{s:8.5,b:1,a:'middle',ls:1.2})+T(110,506,'THANKS',{s:12,b:1,a:'middle'});
+ o+=T(290,512,c.from,{s:22,ff:SERIF,i:1,a:'middle',w:160})+`<rect x="210" y="521" width="160" height="1.4"/>`+T(290,538,c.sign,{s:10.5,ff:SERIF,a:'middle',w:160});
+ return o;
+}
+function cardBig(c){
+ let o=`<rect x="12" y="12" width="376" height="576" fill="none" stroke="#000" stroke-width="4"/>`;
+ const words=String(c.title||'').trim().split(/\s+/).filter(Boolean);
+ let L=[];
+ if(words.length<=3)L=words;else{const per=Math.ceil(words.length/3);for(let i=0;i<words.length;i+=per)L.push(words.slice(i,i+per).join(' '))}
+ const sizes=L.map(l=>Math.min(130,100*336/Math.max(1,mw(l,100,BLACK,900))));
+ let tot=sizes.reduce((a,s)=>a+s*.86,0);const k=tot>270?270/tot:1;
+ let y=36;
+ L.forEach((l,i)=>{const s=sizes[i]*k;y+=s*.74;o+=T(200,y.toFixed(1),l,{s:s.toFixed(1),ff:BLACK,wt:900,a:'middle',w:340});y+=s*.14});
+ y+=18;
+ for(let i=0;i<5;i++)o+=`<polygon points="${starPts(140+i*30,y,7,3,5)}"/>`;
+ y+=40;
+ if(c.to){o+=T(200,y,up(c.to),{s:15,b:1,a:'middle',ls:2,w:330});y+=30}
+ const bb=block(c.body,{ff:SANS,wt:400,w:330,h:508-y,max:19,min:11,lh:1.4});
+ o+=lines(bb,200,y+bb.s*.3,{a:'middle',w:340});
+ o+=T(200,536,c.sign,{s:15,ff:SERIF,i:1,a:'middle',w:340})+T(200,568,c.from,{s:22,b:1,a:'middle',w:340});
+ return o;
+}
+function cardReceipt(c,main){
+ let o='';let zz='M0 0';for(let x=0;x<400;x+=10)zz+=`L${x+5} 7L${x+10} 0`;o+=`<path d="${zz}Z"/>`;
+ let zb='M0 600';for(let x=0;x<400;x+=10)zb+=`L${x+5} 593L${x+10} 600`;o+=`<path d="${zb}Z"/>`;
+ const M={ff:MONO};
+ const tb=block(c.title,{ff:MONO,wt:700,w:350,h:64,max:30,min:16,lh:1.1});
+ let y=26+tb.s*.85;
+ o+=lines(tb,200,y,{...M,b:1,a:'middle',w:360});
+ y+=(tb.L.length-1)*tb.s*tb.lh+20;
+ o+=T(200,y,'EST. FOREVER  *  OPEN 24/7',{...M,s:11,a:'middle'});y+=22;
+ o+=T(24,y,'CUSTOMER: '+up(c.to),{...M,s:12,b:1,w:352});y+=16;
+ o+=T(24,y,'DATE: '+TODAY,{...M,s:12})+T(376,y,'REG 01',{...M,s:12,a:'end'});y+=16;
+ o+=T(24,y,'CASHIER: '+up(c.from),{...M,s:12,w:352});y+=12;
+ const dash=yy=>`<line x1="24" y1="${yy}" x2="376" y2="${yy}" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+ o+=dash(y);y+=22;
+ const rows=String(c.items||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,12);
+ for(const r of rows){
+  const i=r.lastIndexOf('='),name=(i>=0?r.slice(0,i):r).trim(),val=(i>=0?r.slice(i+1):'').trim();
+  if(/^total\b/i.test(name)){
+   y+=2;o+=dash(y-16)+dash(y-12);y+=8;
+   o+=T(24,y,up(name),{...M,s:20,b:1,w:120})+T(376,y,up(val),{...M,s:20,b:1,a:'end',w:220});y+=30;
+  }else{
+   o+=T(24,y,up(name),{...M,s:14,w:val?236:352})+(val?T(376,y,up(val),{...M,s:14,b:1,a:'end',w:110}):'');y+=23;
+  }
+ }
+ o+=dash(y-6);y+=14;
+ const bb=block(c.body,{ff:MONO,wt:400,w:340,h:Math.max(14,466-y),max:14.5,min:9,lh:1.4});
+ o+=lines(bb,200,y+bb.s*.5,{...M,a:'middle',w:350});
+ o+=`<svg${main?' class="bc"':''} x="50" y="478" width="300" height="70" viewBox="0 0 400 62" preserveAspectRatio="none">${main?'':bars(hash(c.code+c.title))}</svg>`;
+ o+=T(200,572,'* '+up(c.sign||'THANK YOU')+' *',{...M,s:12,b:1,a:'middle',w:350});
+ return o;
+}
+function cardGift(c){
+ let o=`<rect x="8" y="8" width="384" height="584" fill="none" stroke="#000" stroke-width="6"/>`;
+ for(let x=20;x<380;x+=24)o+=`<rect x="${x}" y="17" width="12" height="12"/><rect x="${x+12}" y="571" width="12" height="12"/>`;
+ const tb=block(up(c.title),{ff:BLACK,wt:900,w:306,h:100,max:62,min:24,lh:1.02});
+ let y=40+tb.s*.78;
+ for(const l of tb.L){
+  const a=`font-family="${BLACK}" font-weight="900" font-size="${tb.s.toFixed(1)}" text-anchor="middle" data-w="306"`;
+  o+=`<text x="204" y="${(y+4).toFixed(1)}" ${a}>${esc(l)}</text><text x="200" y="${y.toFixed(1)}" ${a} fill="#fff" stroke="#000" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">${esc(l)}</text>`;
+  y+=tb.s*tb.lh;
+ }
+ const ws='fill="#fff" stroke="#000" stroke-width="4"';
+ o+=`<g transform="translate(34 158) scale(.86)">
+<rect x="-14" y="62" width="22" height="64" ${ws}/><rect x="92" y="62" width="22" height="64" ${ws}/>
+<rect x="10" y="60" width="80" height="72"/><rect x="38" y="60" width="24" height="10" fill="#fff"/>
+<rect x="10" y="134" width="38" height="56" ${ws}/><rect x="52" y="134" width="38" height="56" ${ws}/>
+<rect x="22" y="0" width="56" height="56" ${ws}/><rect x="36" y="18" width="8" height="10"/><rect x="56" y="18" width="8" height="10"/>
+<path d="M36 38q14 10 28 0" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+${[0,1,2].map(i=>`<rect x="${-14+i*44}" y="194" width="42" height="24" ${ws}/><path d="M${-8+i*44} 201h12" stroke="#000" stroke-width="3"/>`).join('')}
+</g>`;
+ o+=`<path d="M174 160h196v180H174v-118l-18-8 18-8z" ${ws} stroke-width="3" stroke-linejoin="round"/>`;
+ if(c.to)o+=T(186,186,'TO: '+up(c.to),{s:14,b:1,w:172});
+ const bb=block(c.body,{ff:SANS,wt:400,w:172,h:c.to?124:150,max:16,min:9.5,lh:1.35});
+ o+=lines(bb,186,(c.to?200:176)+bb.s*.85,{w:176});
+ o+=T(200,374,'YOUR GIFT CODE',{s:13,b:1,a:'middle',ls:3});
+ o+=`<rect x="30" y="384" width="340" height="70" rx="6" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="10 6"/>`;
+ o+=T(200,431,c.code||'',{s:34,ff:MONO,b:1,a:'middle',w:318,ls:2});
+ String(c.items||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,2).forEach((l,i)=>{o+=T(200,478+i*17,l,{s:i?11.5:13,b:!i,a:'middle',w:340})});
+ o+=T(200,532,c.sign,{s:15,ff:SERIF,i:1,a:'middle',w:340})+T(200,560,c.from,{s:22,b:1,a:'middle',w:340});
+ return o;
+}
+const LAYOUTS={simple:cardSimple,postcard:cardPostcard,cert:cardCert,big:cardBig,receipt:cardReceipt,gift:cardGift};
+function cardSVG(c,main){return open(main,'Thank-you card preview')+(LAYOUTS[c.layout]||cardSimple)(c,main)+'</svg>'}
+
+function fit(root){
+ for(const el of root.querySelectorAll('[data-w]')){
+  const w=+el.dataset.w;
+  try{if(el.getComputedTextLength()>w){el.setAttribute('textLength',w);el.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}
+ }
+}
+function drawBarcode(bc,text,note){
+ const x=bc.getAttribute('x'),y=bc.getAttribute('y'),w=bc.getAttribute('width'),h=bc.getAttribute('height');
+ try{
+  if(!window.JsBarcode)throw new Error('lib');
+  if(!String(text||'').trim())throw new Error('empty');
+  JsBarcode(bc,text,{format:'CODE128',displayValue:false,margin:20,width:2,height:62,background:'#ffffff',lineColor:'#000000'});
+  const bw=parseFloat(bc.getAttribute('width')),bh=parseFloat(bc.getAttribute('height'));
+  bc.setAttribute('viewBox',`0 0 ${bw} ${bh}`);
+  if(note)note.textContent='The barcode is real Code 128. Scan it with a phone and it shows this line. Under 30 plain characters scans best.';
+ }catch(e){
+  bc.setAttribute('viewBox','0 0 400 62');bc.innerHTML=bars(hash(text||'x'));
+  if(note)note.textContent=e.message==='lib'?'Barcode library did not load, so the barcode is decorative.':e.message==='empty'?'Type a message to make the barcode scannable.':'That text has a character the barcode cannot hold. Use plain letters, numbers and punctuation.';
+ }
+ bc.setAttribute('x',x);bc.setAttribute('y',y);bc.setAttribute('width',w);bc.setAttribute('height',h);
+ bc.setAttribute('preserveAspectRatio','none');bc.removeAttribute('style');
+}
+function render(){
+ const cards=mode==='cards',tags=mode==='tags';
+ $('labwrap').innerHTML=cards?cardSVG(cs,true):tags?tagSVG(ts,true):labelSVG(st,true);
+ $('labwrap').classList.toggle('sm',tags);$('labwrap').classList.toggle('wide',tags&&ts.orient==='h');
+ const svg=$('lab'),bc=svg.querySelector('.bc');
+ if(cards){const n=$('cCodeNote');n.hidden=cs.layout!=='receipt';if(bc)drawBarcode(bc,cs.code,n)}
+ else if(!tags&&bc)drawBarcode(bc,st.code,$('codeNote'));
+ fit(svg);
+}
+
+/* ---------- galleries ---------- */
+const card=(i,svg,on)=>`<button type="button" class="idea" data-id="${i.id}" aria-pressed="${on}"><div class="th">${svg}</div><div><b>${esc(i.t)}</b><span>${esc(i.p)}</span></div></button>`;
+function ideas(){
+ for(const [g,box] of [['w','ideasW'],['o','ideasO'],['x','ideasX']]){
+  $(box).innerHTML=IDEAS.filter(i=>i.g===g).map(i=>card(i,labelSVG({...st,...strip(i)},false),st.idea===i.id)).join('');
+  fit($(box));
+ }
+}
+function cardIdeas(){
+ for(const [g,box] of [['s','cardsS'],['f','cardsF'],['g','cardsG']]){
+  $(box).innerHTML=CARDS.filter(i=>i.g===g).map(i=>card(i,cardSVG(strip(i),false),cs.idea===i.id)).join('');
+  fit($(box));
+ }
+}
+function mark(){for(const b of document.querySelectorAll('.idea')){const sd=b.closest('.side').id,cur=sd==='sideCards'?cs.idea:sd==='sideTags'?ts.idea:st.idea;b.setAttribute('aria-pressed',String(b.dataset.id===cur))}}
+function tagIdeas(){
+ for(const [g,box] of [['c','tagsC'],['f','tagsF']]){
+  $(box).innerHTML=TAGS.filter(i=>i.g===g).map(i=>card(i,tagSVG({...ts,...tagOf(i)},false),ts.idea===i.id)).join('');
+  fit($(box));
+ }
+}
+function applyTag(id){
+ const i=TAGS.find(x=>x.id===id);if(!i)return;
+ ts={...ts,...tagOf(i),idea:i.id};tfill();render();mark();save();msg(`Applied “${i.t}”. To and From kept.`);
+}
+function tfill(){for(const k in TMAP)$(k).value=ts[TMAP[k]]??''}
+let tagT=0;
+const tagThumbsLater=()=>{clearTimeout(tagT);tagT=setTimeout(tagIdeas,400)};
+function applyIdea(id){
+ const i=IDEAS.find(x=>x.id===id);if(!i)return;
+ st={...st,...strip(i),idea:i.id};fill();render();mark();save();msg(`Applied “${i.t}”. Name and address kept.`);
+}
+function applyCard(id){
+ const i=CARDS.find(x=>x.id===id);if(!i)return;
+ cs={...strip(i),idea:i.id};cfill();render();mark();save();msg(`Loaded “${i.t}”. Edit the names below.`);
+}
+let thumbT=0;
+const thumbsLater=()=>{clearTimeout(thumbT);thumbT=setTimeout(ideas,400)};
+
+/* ---------- forms ---------- */
+function chips(){
+ $('chips').innerHTML=STK.map(s=>`<label class="chip"><input type="checkbox" id="s-${s.id}" value="${s.id}"${st.stickers.includes(s.id)?' checked':''}><span><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[s.ic]}</svg>${esc(s.h.charAt(0)+s.h.slice(1).toLowerCase())}</span></label>`).join('');
+ lockChips();
+}
+function lockChips(){const full=st.stickers.length>=4;for(const i of $('chips').querySelectorAll('input'))i.disabled=full&&!i.checked}
+function fill(){for(const k of FIELDS)$(k).value=st[k]??'';chips()}
+function cfill(){for(const k of CFIELDS)$(k).value=cs[CMAP[k]]??'';showR()}
+function showR(){
+ const g=cs.layout==='gift';
+ for(const el of document.querySelectorAll('.ronly'))el.hidden=cs.layout!=='receipt'&&!g;
+ $('cItemsL').innerHTML=g?'How to redeem <small>two lines under the code box</small>':'Receipt lines <small>one per line, item = price; a line starting TOTAL prints large</small>';
+ $('cCodeL').textContent=g?'Gift code (not saved in this browser)':'Barcode reads, when scanned';
+}
+function setMode(m){
+ mode=['cards','tags'].includes(m)?m:'labels';
+ for(const [id,k] of [['tLabels','labels'],['tCards','cards'],['tTags','tags']])$(id).setAttribute('aria-selected',String(mode===k));
+ $('sideLabels').hidden=mode!=='labels';$('sideCards').hidden=mode!=='cards';$('sideTags').hidden=mode!=='tags';
+ setPage();
+ if(mode==='cards')cardIdeas();else if(mode==='tags')tagIdeas();
+ render();save();msg('');
+}
+
+$('service').innerHTML=SERV.map(s=>`<option value="${s.k}">${esc(s.label)}</option>`).join('');
+$('tLayout').innerHTML=TAGS.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join('');
+$('form').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.closest('.chips')){st.stickers=STK.filter(s=>$('s-'+s.id).checked).map(s=>s.id);lockChips()}
+ else if(FIELDS.includes(t.id))st[t.id]=t.value;
+ render();save();
+ if(['toName','toA1','toA2','track'].includes(t.id))thumbsLater();
+});
+$('cform').addEventListener('input',e=>{
+ const t=e.target;if(!CMAP[t.id])return;
+ cs[CMAP[t.id]]=t.value;if(t.id==='cLayout')showR();render();save();
+});
+for(const f of ['form','cform','tform'])$(f).addEventListener('submit',e=>e.preventDefault());
+$('sideLabels').addEventListener('click',e=>{const b=e.target.closest('.idea');if(b)applyIdea(b.dataset.id)});
+$('sideCards').addEventListener('click',e=>{const b=e.target.closest('.idea');if(b)applyCard(b.dataset.id)});
+$('bSurprise').addEventListener('click',()=>{const p=IDEAS.filter(i=>i.id!==st.idea);applyIdea(p[Math.floor(Math.random()*p.length)].id)});
+$('cSurprise').addEventListener('click',()=>{const p=CARDS.filter(i=>i.id!==cs.idea);applyCard(p[Math.floor(Math.random()*p.length)].id)});
+$('tLabels').addEventListener('click',()=>{setMode('labels');location.hash='labels'});
+$('tCards').addEventListener('click',()=>{setMode('cards');location.hash='thank-you'});
+$('tTags').addEventListener('click',()=>{setMode('tags');location.hash='tags'});
+window.addEventListener('hashchange',()=>{const m={'#thank-you':'cards','#labels':'labels','#tags':'tags'}[location.hash];if(m&&m!==mode)setMode(m)});
+$('tform').addEventListener('input',e=>{
+ const t=e.target,k=TMAP[t.id];if(!k)return;
+ ts[k]=t.value;if(t.id==='tLayout'){ts.idea=t.value;mark()}
+ if(t.id==='tOrient'){setPage();tagIdeas()}
+ render();save();if(t.id==='tTo'||t.id==='tFrom')tagThumbsLater();
+});
+$('sideTags').addEventListener('click',e=>{const b=e.target.closest('.idea');if(b)applyTag(b.dataset.id)});
+$('tSurprise').addEventListener('click',()=>{const p=TAGS.filter(i=>i.id!==ts.idea);applyTag(p[Math.floor(Math.random()*p.length)].id)});
+$('tReset').addEventListener('click',()=>{ts={...TDEF};tfill();render();tagIdeas();save();msg('Back to the default tag.')});
+$('bTrack').addEventListener('click',()=>{
+ const A='ABCDEFGHJKLMNPRSTUVWXYZ23456789';let tail='';for(let i=0;i<4;i++)tail+=A[Math.floor(Math.random()*A.length)];
+ st.track=`NP 1225 ${now.getFullYear()} ${String(Math.floor(Math.random()*10000)).padStart(4,'0')} ${tail}`;
+ $('track').value=st.track;render();save();thumbsLater();
+});
+$('bReset').addEventListener('click',()=>{st={...DEF,stickers:[...DEF.stickers]};fill();render();ideas();save();msg('Back to the default label.')});
+$('cReset').addEventListener('click',()=>{cs={...CDEF};cfill();render();mark();save();msg('Back to the default card.')});
+
+/* ---------- export ---------- */
+function toCanvas(dpi){
+ return new Promise((res,rej)=>{
+  const [iw,ih]=mode==='tags'?tagDims():[4,6],W=iw*dpi,H=ih*dpi;
+  const xml=new XMLSerializer().serializeToString($('lab')).replace('<svg',`<svg width="${W}" height="${H}"`);
+  const img=new Image();
+  img.onload=()=>{
+   const c=document.createElement('canvas');c.width=W;c.height=H;
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
+   const d=x.getImageData(0,0,W,H),p=d.data;
+   for(let i=0;i<p.length;i+=4){const v=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)<150?0:255;p[i]=p[i+1]=p[i+2]=v;p[i+3]=255}
+   x.putImageData(d,0,0);res(c);
+  };
+  img.onerror=()=>rej(new Error('render'));
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+ });
+}
+async function saveFile(blob,name){
+ if(window.claude&&window.claude.use){
+  const dl=await window.claude.use('downloads');
+  if(!dl){msg('Saving is not available in this view. Open the page in a browser to download.');return}
+  try{await dl.save({filename:name,data:blob});msg('Saved '+name+'.')}
+  catch(e){msg(e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download prompt is already open.':'Could not save the file here.')}
+ }else{
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('Saved '+name+'.');
+ }
+}
+const fname=ext=>mode==='cards'?`card-${cs.idea||'custom'}-4x6.${ext}`:mode==='tags'?`gift-tag-${ts.idea||'custom'}-${tagDims().join('x')}.${ext}`:`gift-label-${st.idea||'custom'}-4x6.${ext}`;
+$('bPng').addEventListener('click',async()=>{
+ try{const dpi=+$('dpi').value;msg('Rendering…');const c=await toCanvas(dpi);const b=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(b,fname('png'))}
+ catch(e){msg('Could not render the PNG in this browser.')}
+});
+$('bPdf').addEventListener('click',async()=>{
+ if(!window.jspdf){msg('PDF library did not load. Use Download PNG instead.');return}
+ try{msg('Rendering…');const c=await toCanvas(300);const [iw,ih]=mode==='tags'?tagDims():[4,6];const doc=new window.jspdf.jsPDF({orientation:iw>ih?'landscape':'portrait',unit:'in',format:[iw,ih]});doc.addImage(c,'PNG',0,0,iw,ih);await saveFile(doc.output('blob'),fname('pdf'))}
+ catch(e){msg('Could not build the PDF in this browser.')}
+});
+$('bPrint').addEventListener('click',()=>{
+ if(window.claude&&window.claude.use){msg(`This viewer blocks printing. Download the PDF, then print it at 100% scale on ${mode==='tags'?tagDims().join('×'):'4×6'} labels.`);return}
+ $('pr').innerHTML=$('labwrap').innerHTML;window.print();
+});
+window.addEventListener('beforeprint',()=>{$('pr').innerHTML=$('labwrap').innerHTML});
+
+fill();cfill();tfill();setMode(mode);ideas();cardIdeas();tagIdeas();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render();ideas();cardIdeas();tagIdeas()});
+}
+</script>
+</body>
+</html>
