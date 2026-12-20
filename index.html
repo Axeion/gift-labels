@@ -228,7 +228,8 @@ label.f output{font-weight:600;color:var(--ink)}
 <label class="f w">Message<textarea id="tBody" rows="3"></textarea></label>
 <label class="f"><span>Headline size <output id="tHSv">100%</output></span><input type="range" id="tHS" min="70" max="140" step="5"></label>
 <label class="f"><span>Message size <output id="tBSv">100%</output></span><input type="range" id="tBS" min="70" max="150" step="5"></label>
-<label class="f w"><span>To &amp; From size <output id="tNSv">100%</output></span><input type="range" id="tNS" min="70" max="140" step="5"></label>
+<label class="f"><span>To size <output id="tTSv">100%</output></span><input type="range" id="tTS" min="70" max="140" step="5"></label>
+<label class="f"><span>From size <output id="tFSv">100%</output></span><input type="range" id="tFS" min="70" max="140" step="5"></label>
 </fieldset>
 <p class="note">Vertical prints at 2×3 inches, horizontal at 3×2. PNG and PDF export at that size; print at 100% scale.</p>
 <div class="row"><button type="button" id="tReset">Reset tag</button></div>
@@ -467,23 +468,23 @@ function ensureFont(id){const f=fontOf(id);return f&&f.fam&&document.fonts?docum
 const hfo=o=>{const F=CUR&&fontOf(CUR.headFont),k=CUR?tsc(CUR,'headScale'):1;o={...o,s:o.s*k};return F?{...o,ff:F.ff,wt:F.wt,b:0,i:F.it}:o};
 const DSER={ff:SERIF,wt:700,it:1},DSAN={ff:SANS,wt:700};
 function names(c,top,o={}){
- const F=fontOf(c.nameFont)||o.d||DSER,S=o.S||26,cx=o.cx||100,w=o.w||168;
- const one=(lab,v,ly)=>{
+ const F=fontOf(c.nameFont)||o.d||DSER,St=o.St||o.S||26,Sf=o.Sf||o.S||26,cx=o.cx||100,w=o.w||168;
+ const one=(lab,v,ly,S)=>{
   const ny=ly+4+S*.8;let s=T(cx,ly.toFixed(1),up(lab),{s:Math.max(6,S*.3).toFixed(1),b:1,a:'middle',ls:2,w});
   v=String(v||'').trim();
   if(v){const fs=Math.max(10,Math.min(S,S*w/Math.max(1,mw(v,S,F.ff,F.wt,F.it))));s+=T(cx,ny.toFixed(1),v,{s:+fs.toFixed(1),ff:F.ff,wt:F.wt,i:F.it,a:'middle',w})}
   else s+=`<rect x="${(cx-w*.4).toFixed(1)}" y="${(ny+2).toFixed(1)}" width="${(w*.8).toFixed(1)}" height="1"/>`;
   return [s,ny];
  };
- const [a,n1]=one(c.toL||'To',c.to,top+7),[b]=one(c.fromL||'From',c.from,n1+S*.35+12);
+ const [a,n1]=one(c.toL||'To',c.to,top+7,St),[b]=one(c.fromL||'From',c.from,n1+St*.35+12,Sf);
  return a+b;
 }
 /* names grow upward from a fixed bottom edge; the message above gives up room */
-const nH=S=>27+2.2*S;
-function nm(c,top,no={}){const S0=no.S||26,S=S0*tsc(c,'nameScale');return{top:top+nH(S0)-nH(S),svg:names(c,top+nH(S0)-nH(S),{...no,S})}}
+const nH=(St,Sf=St)=>27+1.15*St+1.05*Sf;
+function nm(c,top,no={}){const S0=no.S||26,St=S0*tsc(c,'toScale'),Sf=S0*tsc(c,'fromScale'),t=top+nH(S0)-nH(St,Sf);return{top:t,svg:names(c,t,{...no,St,Sf})}}
 function tbn(c,y,yMax,bo,top,no={}){const n=nm(c,top,no);return tBody(c,y,Math.min(yMax,n.top-6),bo)+n.svg}
 const postLab=(c,k,def)=>{const v=String(c[k]||'').trim();return !v||v.toLowerCase()===def.toLowerCase()?null:up(v)+':'};
-function postName(c,x,y,v,s,w){s*=Math.min(1.2,tsc(c,'nameScale'));const F=fontOf(c.nameFont);return F?T(x,y,v,{s,ff:F.ff,wt:F.wt,i:F.it,w}):T(x,y,up(v),{s,b:1,w})}
+function postName(c,x,y,v,s,w){s*=Math.min(1.2,tsc(c,v===c.to?'toScale':'fromScale'));const F=fontOf(c.nameFont);return F?T(x,y,v,{s,ff:F.ff,wt:F.wt,i:F.it,w}):T(x,y,up(v),{s,b:1,w})}
 const TAGSHAPE=`<path d="M34 8H166L192 34V286a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V34z" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="7" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="11" fill="none" stroke="#000" stroke-width=".8"/>`;
 const LEAF='0,0 6,-5 10,-11 14,-6 20,-11 26,-6 30,-11 34,-5 42,0 34,5 30,11 26,6 20,11 14,6 10,11 6,5';
 function tgHolly(c){
@@ -592,8 +593,8 @@ const TAGS=[
 ];
 const TL={holly:tgHolly,snow:tgSnow,sweater:tgSweater,tree:tgTree,ginger:tgGinger,dno:tgDno,santa:tgSanta,nice:tgNice,post:tgPost,elf:tgElf};
 const tagOf=i=>({layout:i.id,title:i.title,body:i.body});
-const TDEF={to:'Grandma',from:'The Kids',idea:'holly',orient:'v',nameFont:'design',headFont:'design',toL:'To',fromL:'From',headScale:'100',bodyScale:'100',nameScale:'100',...tagOf(TAGS[0])};
-const TMAP={tLayout:'layout',tOrient:'orient',tNameFont:'nameFont',tHeadFont:'headFont',tTo:'to',tFrom:'from',tToL:'toL',tFromL:'fromL',tHS:'headScale',tBS:'bodyScale',tNS:'nameScale',tTitle:'title',tBody:'body'};
+const TDEF={to:'Grandma',from:'The Kids',idea:'holly',orient:'v',nameFont:'design',headFont:'design',toL:'To',fromL:'From',headScale:'100',bodyScale:'100',toScale:'100',fromScale:'100',...tagOf(TAGS[0])};
+const TMAP={tLayout:'layout',tOrient:'orient',tNameFont:'nameFont',tHeadFont:'headFont',tTo:'to',tFrom:'from',tToL:'toL',tFromL:'fromL',tHS:'headScale',tBS:'bodyScale',tTS:'toScale',tFS:'fromScale',tTitle:'title',tBody:'body'};
 
 /* ---------- horizontal 3x2 tags ---------- */
 const tagDims=()=>ts.orient==='h'?[3,2]:[2,3];
@@ -706,8 +707,8 @@ const NAMEPOS={v:{holly:[198,26,42],snow:[198,26,24],sweater:[162,22,24],tree:[1
  h:{holly:[110,21,40],sweater:[110,21,24],tree:[110,21,24],ginger:[110,21,24],elf:[110,21,24],snow:[110,22,22],nice:[110,21,38]}};
 function tagSVG(c,main){
  const h=c.orient==='h',W=h?300:200,H=h?200:300,draw=h?(TLH[c.layout]||lhHolly):(TL[c.layout]||tgHolly);
- const P=(NAMEPOS[h?'h':'v'][c.layout]),S=P&&P[1]*tsc(c,'nameScale');
- CUR=c;LIM=P?P[0]+nH(P[1])-nH(S)-P[2]:0;let art;try{art=draw(c)}finally{CUR=null;LIM=0}
+ const P=(NAMEPOS[h?'h':'v'][c.layout]),St=P&&P[1]*tsc(c,'toScale'),Sf=P&&P[1]*tsc(c,'fromScale');
+ CUR=c;LIM=P?P[0]+nH(P[1])-nH(St,Sf)-P[2]:0;let art;try{art=draw(c)}finally{CUR=null;LIM=0}
  return `<svg${main?' id="lab"':''}${h?' class="land"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${SANS}" fill="#000"${main?' role="img" aria-label="Gift tag preview"':' aria-hidden="true"'}><rect width="${W}" height="${H}" fill="#fff"/>${art}</svg>`;
 }
 
@@ -718,6 +719,7 @@ let st=load(KEY,{...DEF,stickers:[...DEF.stickers]});
 if(!Array.isArray(st.stickers))st.stickers=[...DEF.stickers];
 let cs=load(CKEY,CDEF);
 let ts=load(TKEY,TDEF);
+if(ts.nameScale){if(ts.toScale==='100'&&ts.fromScale==='100')ts.toScale=ts.fromScale=ts.nameScale;delete ts.nameScale}
 let mode='labels';
 try{mode=localStorage.getItem(MKEY)||'labels'}catch(e){}
 if(location.hash==='#thank-you')mode='cards';else if(location.hash==='#labels')mode='labels';else if(location.hash==='#tags')mode='tags';
@@ -1004,7 +1006,7 @@ function applyTag(id){
  ts={...ts,...tagOf(i),idea:i.id};tfill();render();mark();save();msg(`Applied “${i.t}”. To and From kept.`);
 }
 function tfill(){for(const k in TMAP)$(k).value=ts[TMAP[k]]??'';showSizes()}
-function showSizes(){for(const k of ['tHS','tBS','tNS'])$(k+'v').textContent=$(k).value+'%'}
+function showSizes(){for(const k of ['tHS','tBS','tTS','tFS'])$(k+'v').textContent=$(k).value+'%'}
 let tagT=0;
 const tagThumbsLater=()=>{clearTimeout(tagT);tagT=setTimeout(tagIdeas,400)};
 function applyIdea(id){
@@ -1068,8 +1070,8 @@ $('tform').addEventListener('input',e=>{
  const t=e.target,k=TMAP[t.id];if(!k)return;
  ts[k]=t.value;if(t.id==='tLayout'){ts.idea=t.value;mark()}
  if(t.id==='tOrient'){setPage();tagIdeas()}
- if(['tHS','tBS','tNS'].includes(t.id))showSizes();
- if(['tToL','tFromL','tHS','tBS','tNS'].includes(t.id))tagThumbsLater();
+ if(['tHS','tBS','tTS','tFS'].includes(t.id))showSizes();
+ if(['tToL','tFromL','tHS','tBS','tTS','tFS'].includes(t.id))tagThumbsLater();
  if(t.id==='tNameFont'||t.id==='tHeadFont')ensureFont(t.value).then(()=>{render();tagIdeas()});
  render();save();if(t.id==='tTo'||t.id==='tFrom')tagThumbsLater();
 });
