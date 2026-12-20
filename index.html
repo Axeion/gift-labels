@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A 4x6 printable maker for joke gift shipping labels and thank-you cards, in pure black and white for thermal label printers. Pick a label idea such as North Pole customs, hazmat, doctor's orders, birthday express or retirement release, or a gift-code card in a blocky game style, or a vertical 2x3 or horizontal 3x2 Christmas gift tag sticker such as holly, snowflakes, ugly sweater, gingerbread, Santa special delivery or do not open until Christmas, or a seller thank-you-for-your-order card for parcels in a receipt, certificate, postcard, poster or classic design, funny or sincere, then edit every line and download a PDF or PNG. Looks like a parcel label taped to a kraft cardboard box. Also called a gift tag generator, funny shipping label, thank-you note printer or label printer template.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Pacifico&family=Dancing+Script:wght@700&family=Caveat:wght@700&family=Mountains+of+Christmas:wght@700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: gag gifts and heartfelt notes, both printed straight like real stationery
    IDEA a label-and-card print desk: thermal 4x6 stock slapped on kraft cardboard boxes
@@ -41,10 +41,10 @@ main{max-width:1240px;margin:0 auto;padding-block:20px 48px;display:grid;gap:28p
 .lab::before,.lab::after{content:"";position:absolute;width:90px;height:26px;background:rgba(255,255,240,.45);border:1px solid rgba(255,255,255,.4);top:-12px;transform:rotate(-8deg)}
 .lab::before{left:-24px}
 .lab::after{right:-24px;transform:rotate(9deg)}
-.lab svg{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.lab>svg{display:block;width:100%;height:auto;aspect-ratio:2/3}
 .lab.sm{max-width:320px}
 .lab.sm.wide{max-width:440px}
-.lab svg.land,.idea .th svg.land{aspect-ratio:3/2}
+.lab>svg.land,.idea .th>svg.land{aspect-ratio:3/2}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:420px}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);font-weight:600;cursor:pointer}
@@ -62,7 +62,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .idea:hover{background:color-mix(in srgb,var(--paper) 90%,var(--ink))}
 .idea[aria-pressed=true]{border:2px solid var(--red);background:color-mix(in srgb,var(--paper) 88%,var(--red))}
 .idea .th{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);line-height:0}
-.idea .th svg{width:100%;height:auto;aspect-ratio:2/3;display:block}
+.idea .th>svg{width:100%;height:auto;aspect-ratio:2/3;display:block}
 .idea b{display:block;font-size:16px;line-height:1.2}
 .idea span{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:3px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
@@ -84,7 +84,7 @@ label.f textarea{padding:8px 10px;line-height:1.4;resize:vertical}
 #pr{display:none}
 @media(max-width:460px){fieldset{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.lab{transition:transform .25s}.lab:hover{transform:rotate(0)}}
-@media print{@page{size:4in 6in;margin:0}html,body{background:#fff}header,.stripe,.tabs,main{display:none!important}#pr{display:block}#pr svg{width:4in;height:6in;display:block}}
+@media print{@page{size:4in 6in;margin:0}html,body{background:#fff}header,.stripe,.tabs,main{display:none!important}#pr{display:block}#pr>svg{width:4in;height:6in;display:block}}
 </style>
 <style id="pgsz"></style>
 </head>
@@ -213,6 +213,8 @@ label.f textarea{padding:8px 10px;line-height:1.4;resize:vertical}
 <fieldset>
 <legend>The tag</legend>
 <label class="f w">Design<select id="tLayout"></select></label>
+<label class="f">Name font<select id="tNameFont"></select></label>
+<label class="f">Headline font<select id="tHeadFont"></select></label>
 <label class="f w">Orientation<select id="tOrient"><option value="v">Vertical, 2 × 3 in</option><option value="h">Horizontal, 3 × 2 in</option></select></label>
 <label class="f">To<input id="tTo"></label>
 <label class="f">From<input id="tFrom"></label>
@@ -435,8 +437,38 @@ function tf(c,y,o={}){
  return one('TO:',x0+24,c.to,y)+one('FROM:',x0+38,c.from,y+gap);
 }
 function orn(y,w=36,cx=100){const Y=(+y).toFixed(1);return `<path d="M${cx-12-w} ${Y}h${w}M${cx+12} ${Y}h${w}" stroke="#000" stroke-width="1"/><rect x="${cx-3.5}" y="${(y-3.5).toFixed(1)}" width="7" height="7" transform="rotate(45 ${cx} ${Y})"/>`}
-function tBlock(text,o,y0,lo){const b=block(text,o),y=y0+b.s*.8;return{svg:lines(b,lo.x||100,y,{...lo,w:o.w+4}),end:y+(b.L.length-1)*b.s*b.lh}}
+let CUR=null;
+function tBlock(text,o,y0,lo){const F=CUR&&fontOf(CUR.headFont);if(F){o={...o,ff:F.ff,wt:F.wt,it:F.it};lo={...lo,ff:F.ff,wt:F.wt,b:0,i:F.it}}const b=block(text,o),y=y0+b.s*.8;return{svg:lines(b,lo.x||100,y,{...lo,w:o.w+4}),end:y+(b.L.length-1)*b.s*b.lh}}
 function tBody(c,y,yMax,o={}){const ff=o.ff||SANS,bb=block(c.body,{ff,wt:400,w:o.w||156,h:Math.max(12,yMax-y),max:o.max||13,min:8,lh:1.35});return lines(bb,o.cx||100,y+bb.s*.8,{ff,a:'middle',w:(o.w||156)+4})}
+/* ---------- tag fonts and the big To / From block ---------- */
+const FONTS=[
+ {id:'design',name:'Design default'},
+ {id:'brush',name:'Brush script',fam:'Pacifico',g:'Pacifico',wt:400},
+ {id:'flow',name:'Flowing script',fam:'Dancing Script',g:'Dancing+Script:wght@700',wt:700},
+ {id:'hand',name:'Handwritten',fam:'Caveat',g:'Caveat:wght@700',wt:700},
+ {id:'xmas',name:'Holiday',fam:'Mountains of Christmas',g:'Mountains+of+Christmas:wght@700',wt:700,fb:'serif'},
+ {id:'elegant',name:'Elegant serif',fam:'Playfair Display',g:'Playfair+Display:ital,wght@1,700',wt:700,it:1,fb:'serif'},
+ {id:'classic',name:'Classic serif',ff:SERIF,wt:700},
+ {id:'block',name:'Heavy block',ff:BLACK,wt:900},
+ {id:'type',name:'Typewriter',ff:MONO,wt:700}
+].map(f=>f.fam?{...f,ff:`'${f.fam}', ${f.fb||'cursive'}`}:f);
+function fontOf(id){const f=FONTS.find(x=>x.id===id);return f&&f.ff?f:null}
+function ensureFont(id){const f=fontOf(id);return f&&f.fam&&document.fonts?document.fonts.load(`${f.it?'italic ':''}${f.wt} 24px "${f.fam}"`).catch(()=>{}):Promise.resolve()}
+const hfo=o=>{const F=CUR&&fontOf(CUR.headFont);return F?{...o,ff:F.ff,wt:F.wt,b:0,i:F.it}:o};
+const DSER={ff:SERIF,wt:700,it:1},DSAN={ff:SANS,wt:700};
+function names(c,top,o={}){
+ const F=fontOf(c.nameFont)||o.d||DSER,S=o.S||26,cx=o.cx||100,w=o.w||168;
+ const one=(lab,v,ly)=>{
+  const ny=ly+4+S*.8;let s=T(cx,ly.toFixed(1),lab,{s:S>23?8:7,b:1,a:'middle',ls:2});
+  v=String(v||'').trim();
+  if(v){const fs=Math.max(10,Math.min(S,S*w/Math.max(1,mw(v,S,F.ff,F.wt,F.it))));s+=T(cx,ny.toFixed(1),v,{s:+fs.toFixed(1),ff:F.ff,wt:F.wt,i:F.it,a:'middle',w})}
+  else s+=`<rect x="${(cx-w*.4).toFixed(1)}" y="${(ny+2).toFixed(1)}" width="${(w*.8).toFixed(1)}" height="1"/>`;
+  return [s,ny];
+ };
+ const [a,n1]=one('TO',c.to,top+7),[b]=one('FROM',c.from,n1+S*.35+12);
+ return a+b;
+}
+function postName(c,x,y,v,s,w){const F=fontOf(c.nameFont);return F?T(x,y,v,{s,ff:F.ff,wt:F.wt,i:F.it,w}):T(x,y,up(v),{s,b:1,w})}
 const TAGSHAPE=`<path d="M34 8H166L192 34V286a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V34z" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="7" fill="none" stroke="#000" stroke-width="2"/><circle cx="100" cy="26" r="11" fill="none" stroke="#000" stroke-width=".8"/>`;
 const LEAF='0,0 6,-5 10,-11 14,-6 20,-11 26,-6 30,-11 34,-5 42,0 34,5 30,11 26,6 20,11 14,6 10,11 6,5';
 function tgHolly(c){
@@ -445,14 +477,14 @@ function tgHolly(c){
  const B=[[94,74],[106,74],[100,64]];
  for(const [x,y] of B)o+=`<circle cx="${x}" cy="${y}" r="5.5"/>`;
  for(const [x,y] of B)o+=`<circle cx="${x-1.8}" cy="${y-1.8}" r="1.4" fill="#fff"/>`;
- const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:62,max:30,min:14,lh:1.05},96,{ff:SERIF,i:1,b:1,a:'middle'});
- return o+t.svg+orn(t.end+14)+tBody(c,t.end+30,222,{ff:SERIF})+tf(c,244,{ff:SERIF,i:1,b:1,s:15});
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:34,max:28,min:14,lh:1.05},96,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+orn(t.end+14)+tBody(c,t.end+30,190,{ff:SERIF,max:12})+names(c,198);
 }
 function tgSnow(c){
  let o=`<rect x="8" y="8" width="184" height="284" rx="10" fill="none" stroke="#000" stroke-width="2"/><rect x="13" y="13" width="174" height="274" rx="7" fill="none" stroke="#000" stroke-width=".8"/>`;
- for(const [x,y,k] of [[40,44,.62],[100,36,.42],[160,44,.62],[70,72,.28],[130,72,.28]])o+=`<g transform="translate(${x-20*k} ${y-20*k}) scale(${k})" fill="none" stroke="#000" stroke-width="${(1.6/k).toFixed(2)}" stroke-linecap="round">${ICON.snow}</g>`;
- const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:84,max:38,min:16,lh:1},90,{ff:BLACK,wt:900,a:'middle'});
- return o+t.svg+tBody(c,t.end+16,224)+tf(c,246);
+ for(const [x,y,k] of [[40,44,.62],[100,36,.42],[160,44,.62],[70,62,.28],[130,62,.28]])o+=`<g transform="translate(${x-20*k} ${y-20*k}) scale(${k})" fill="none" stroke="#000" stroke-width="${(1.6/k).toFixed(2)}" stroke-linecap="round">${ICON.snow}</g>`;
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:72,max:36,min:16,lh:1},74,{ff:BLACK,wt:900,a:'middle'});
+ return o+t.svg+tBody(c,t.end+14,190,{max:12})+names(c,198,{d:DSAN});
 }
 function knit(){
  let o=`<rect x="8" y="8" width="184" height="50"/>`;
@@ -464,39 +496,33 @@ function knit(){
 }
 function tgSweater(c){
  let o=`<rect x="8" y="8" width="184" height="284" fill="none" stroke="#000" stroke-width="2"/>`+knit()+`<g transform="translate(0 300) scale(1 -1)">${knit()}</g>`;
- const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:66,max:30,min:14,lh:1},72,{ff:BLACK,wt:900,a:'middle'});
- return o+t.svg+tBody(c,t.end+14,180,{max:12.5})+tf(c,202,{s:13,gap:26});
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:164,h:50,max:26,min:14,lh:1},70,{ff:BLACK,wt:900,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,156,{max:12})+names(c,162,{S:22,d:DSAN});
 }
 function tgTree(c){
  let o=`<rect x="8" y="8" width="184" height="284" rx="8" fill="none" stroke="#000" stroke-width="2"/>`;
- o+=`<polygon points="100,36 74,70 126,70"/><polygon points="100,54 64,96 136,96"/><polygon points="100,76 52,126 148,126"/><rect x="93" y="126" width="14" height="12"/>`;
- for(const [x,y] of [[94,62],[108,66],[84,88],[116,86],[100,92],[70,120],[96,114],[124,118],[110,104],[86,108]])o+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff"/>`;
- o+=`<polygon points="${starPts(100,30,11,4.6,5)}" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>`;
- const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:14,lh:1.05},154,{ff:SERIF,i:1,b:1,a:'middle'});
- return o+t.svg+tBody(c,t.end+12,226,{ff:SERIF})+tf(c,248,{ff:SERIF,i:1,b:1,s:15});
+ o+=`<g transform="translate(100 18) scale(.8) translate(-100 -18)">${treeArt()}</g>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:14,lh:1.05},128,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,190,{ff:SERIF,max:12})+names(c,198);
 }
 function tgGinger(c){
  let o=`<rect x="10" y="10" width="180" height="280" rx="14" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 4"/>`;
- const k='stroke="#000" stroke-linecap="round"',w='fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
- o+=`<circle cx="100" cy="42" r="18"/><path d="M68 78H132" ${k} stroke-width="20"/><path d="M100 68V104" ${k} stroke-width="34"/><path d="M92 110L78 134M108 110L122 134" ${k} stroke-width="20"/>`;
- o+=`<circle cx="94" cy="39" r="2.4" fill="#fff"/><circle cx="106" cy="39" r="2.4" fill="#fff"/><path d="M93 47q7 6 14 0" ${w}/>`;
- for(const y of [76,89,102])o+=`<circle cx="100" cy="${y}" r="2.8" fill="#fff"/>`;
- o+=`<path d="M64 71l3 3.5-3 3.5 3 3.5-3 3.5M136 71l-3 3.5 3 3.5-3 3.5 3 3.5M75 126l9 5M125 126l-9 5" ${w}/>`;
- const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:13,lh:1.05},156,{ff:SERIF,i:1,b:1,a:'middle'});
- return o+t.svg+tBody(c,t.end+12,226,{ff:SERIF})+tf(c,248,{ff:SERIF,i:1,b:1,s:15});
+ o+=`<g transform="translate(100 20) scale(.8) translate(-100 -20)">${gingerArt()}</g>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:26,min:13,lh:1.05},132,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,190,{ff:SERIF,max:12})+names(c,198);
 }
 function hz(y){let p='';for(let x=-24;x<190;x+=16)p+=`<polygon points="${x},22 ${x+8},22 ${x+30},0 ${x+22},0"/>`;return `<svg x="10" y="${y}" width="180" height="22" viewBox="0 0 180 22">${p}</svg><rect x="10" y="${y}" width="180" height="22" fill="none" stroke="#000" stroke-width="1.5"/>`}
 function tgDno(c){
  let o=`<rect x="5" y="5" width="190" height="290" fill="none" stroke="#000" stroke-width="2"/>`+hz(10)+hz(268);
- const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:172,h:80,max:42,min:16,lh:.98},44,{ff:BLACK,wt:900,a:'middle'});
+ const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:172,h:64,max:32,min:14,lh:.98},44,{ff:BLACK,wt:900,a:'middle'});
  const ry=t.end+12;
  o+=t.svg+`<rect x="20" y="${ry.toFixed(1)}" width="160" height="2.5"/>`;
- const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:172,h:48,max:28,min:11,lh:1},ry+10,{ff:BLACK,wt:900,a:'middle'});
- return o+b.svg+tf(c,218,{s:13,b:1,gap:26});
+ const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:172,h:34,max:20,min:10,lh:1},ry+10,{ff:BLACK,wt:900,a:'middle'});
+ return o+b.svg+names(c,160,{d:DSAN});
 }
 function tgSanta(c){
  let o=`<rect x="6" y="6" width="188" height="288" fill="none" stroke="#000" stroke-width="2"/><rect x="6" y="6" width="188" height="30"/>`;
- o+=T(100,27,up(c.title),{s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:176});
+ o+=T(100,27,up(c.title),hfo({s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:176}));
  const sx=16,sy=50,sw=50,sh=62;
  o+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}"/>`;
  for(let x=sx+4;x<=sx+sw-3;x+=7)o+=`<circle cx="${x}" cy="${sy}" r="2.4" fill="#fff"/><circle cx="${x}" cy="${sy+sh}" r="2.4" fill="#fff"/>`;
@@ -504,7 +530,7 @@ function tgSanta(c){
  o+=`<rect x="${sx+5}" y="${sy+5}" width="${sw-10}" height="${sh-10}" fill="#fff"/><polygon points="${starPts(sx+sw/2,sy+26,12,5,5)}"/>`+T(sx+sw/2,sy+50,'XMAS',{s:8,b:1,a:'middle',ls:.5});
  o+=`<circle cx="112" cy="80" r="26" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="112" cy="80" r="20" fill="none" stroke="#000" stroke-width=".8"/>`+T(112,75,'NORTH POLE',{s:6.5,b:1,a:'middle',w:34})+T(112,88,'DEC 24',{s:9,b:1,a:'middle'});
  for(let i=0;i<4;i++){let d=`M142 ${68+i*8}`;for(let n=0;n<4;n++)d+='q3 -3 6 0t6 0';o+=`<path d="${d}" fill="none" stroke="#000" stroke-width="1.4"/>`}
- return o+tBody(c,132,218,{ff:SERIF,w:164,max:15})+tf(c,240,{ff:SERIF,i:1,b:1,s:15});
+ return o+tBody(c,124,178,{ff:SERIF,w:164,max:13})+names(c,184);
 }
 function tgNice(c){
  let o=`<rect x="6" y="6" width="188" height="288" fill="none" stroke="#000" stroke-width="4"/><rect x="13" y="13" width="174" height="274" fill="none" stroke="#000" stroke-width="1"/>`;
@@ -515,16 +541,16 @@ function tgNice(c){
  const y=Math.round(t.end+14);
  o+=t.svg+`<rect x="30" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/><path d="M32.5 ${y+6.5}l3.5 3.5 7-9" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`+T(48,y+11,'NICE',{s:11,b:1});
  o+=`<rect x="102" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/>`+T(120,y+11,'NAUGHTY',{s:11,b:1});
- return o+tBody(c,y+30,226,{ff:SERIF,w:150})+tf(c,248,{ff:SERIF,i:1,b:1,s:15,x:20,x1:180});
+ return o+tBody(c,y+24,192,{ff:SERIF,w:150,max:12})+names(c,199,{w:156});
 }
 function tgPost(c){
  let o=`<rect x="4" y="4" width="192" height="292" rx="3" fill="none" stroke="#000" stroke-width="1.6"/>`;
- o+=T(12,18,'FROM:',{s:7,b:1})+T(12,31,up(c.from),{s:11,b:1,w:118})+`<rect x="136" y="10" width="1.2" height="28"/>`;
+ o+=T(12,18,'FROM:',{s:7,b:1})+postName(c,12,34,c.from,14,118)+`<rect x="136" y="10" width="1.2" height="28"/>`;
  o+=T(188,21,'1 OF 1',{s:9,b:1,a:'end'})+T(188,36,'DEC 25',{s:13,b:1,a:'end'});
- o+=`<rect x="4" y="44" width="192" height="1.6"/>`+T(12,58,'SHIP TO:',{s:8,b:1})+T(12,84,up(c.to),{s:22,b:1,w:176});
+ o+=`<rect x="4" y="44" width="192" height="1.6"/>`+T(12,58,'SHIP TO:',{s:8,b:1})+postName(c,12,87,c.to,26,176);
  o+=`<rect x="4" y="94" width="192" height="3"/><rect x="10" y="104" width="54" height="54"/>`+T(37,148,'1',{s:46,b:1,a:'middle',f:'#fff'});
  o+=T(72,114,'ROUTE',{s:7,b:1})+T(72,136,'NP 12-25',{s:19,b:1,w:116})+T(72,148,'DO NOT OPEN UNTIL',{s:7})+T(72,158,'CHRISTMAS MORNING',{s:8,b:1,w:116});
- o+=`<rect x="4" y="166" width="192" height="24"/>`+T(12,183,up(c.title),{s:12,b:1,f:'#fff',w:176});
+ o+=`<rect x="4" y="166" width="192" height="24"/>`+T(12,183,up(c.title),hfo({s:12,b:1,f:'#fff',w:176}));
  o+=`<svg x="12" y="198" width="176" height="40" viewBox="0 0 400 62" preserveAspectRatio="none">${bars(hash(c.to+'|'+c.from))}</svg>`;
  o+=T(12,250,'TRACKING #: NP 1225 '+now.getFullYear(),{s:8,b:1,w:176})+`<rect x="4" y="256" width="192" height="1.2"/>`;
  const bb=block('CONTENTS: '+c.body,{ff:SANS,wt:700,w:176,h:30,max:9,min:6.5,lh:1.3});
@@ -532,10 +558,9 @@ function tgPost(c){
 }
 function tgElf(c){
  let o=`<rect x="8" y="8" width="184" height="284" rx="6" fill="none" stroke="#000" stroke-width="2"/>`;
- o+=`<g transform="rotate(-8 100 76)"><circle cx="100" cy="76" r="48" fill="none" stroke="#000" stroke-width="3"/><circle cx="100" cy="76" r="41" fill="none" stroke="#000" stroke-width="1.2"/>`+
-  T(100,53,'NORTH POLE QC',{s:6.5,b:1,a:'middle',ls:.8,w:60})+`<rect x="46" y="64" width="108" height="25"/>`+T(100,83,'INSPECTED',{s:16,ff:BLACK,wt:900,a:'middle',f:'#fff',w:98})+T(100,106,'ELF NO. 47',{s:9,b:1,a:'middle',ls:.5})+`</g>`;
- const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:24,min:13,lh:1.05},144,{ff:SERIF,i:1,b:1,a:'middle'});
- return o+t.svg+tBody(c,t.end+12,226,{max:12.5})+tf(c,248);
+ o+=`<g transform="translate(100 28) scale(.82) translate(-100 -28)">${elfStamp()}</g>`;
+ const t=tBlock(c.title,{ff:SERIF,it:1,wt:700,w:164,h:30,max:24,min:13,lh:1.05},122,{ff:SERIF,i:1,b:1,a:'middle'});
+ return o+t.svg+tBody(c,t.end+12,190,{max:12})+names(c,198,{d:DSAN});
 }
 const TAGS=[
  {id:'holly',g:'c',t:'Holly classic',p:'Tag shape, holly sprig, serif script.',title:'Merry Christmas',body:'Wishing you a season full of warmth, cheer and very good cookies.'},
@@ -551,12 +576,12 @@ const TAGS=[
 ];
 const TL={holly:tgHolly,snow:tgSnow,sweater:tgSweater,tree:tgTree,ginger:tgGinger,dno:tgDno,santa:tgSanta,nice:tgNice,post:tgPost,elf:tgElf};
 const tagOf=i=>({layout:i.id,title:i.title,body:i.body});
-const TDEF={to:'Grandma',from:'The Kids',idea:'holly',orient:'v',...tagOf(TAGS[0])};
-const TMAP={tLayout:'layout',tOrient:'orient',tTo:'to',tFrom:'from',tTitle:'title',tBody:'body'};
+const TDEF={to:'Grandma',from:'The Kids',idea:'holly',orient:'v',nameFont:'design',headFont:'design',...tagOf(TAGS[0])};
+const TMAP={tLayout:'layout',tOrient:'orient',tNameFont:'nameFont',tHeadFont:'headFont',tTo:'to',tFrom:'from',tTitle:'title',tBody:'body'};
 
 /* ---------- horizontal 3x2 tags ---------- */
 const tagDims=()=>ts.orient==='h'?[3,2]:[2,3];
-function setPage(){const t=mode==='tags',[w,h]=tagDims();$('pgsz').textContent=t?`@media print{@page{size:${w}in ${h}in;margin:0}#pr svg{width:${w}in!important;height:${h}in!important}}`:''}
+function setPage(){const t=mode==='tags',[w,h]=tagDims();$('pgsz').textContent=t?`@media print{@page{size:${w}in ${h}in;margin:0}#pr>svg{width:${w}in!important;height:${h}in!important}}`:''}
 const flake=(x,y,k)=>`<g transform="translate(${x-20*k} ${y-20*k}) scale(${k})" fill="none" stroke="#000" stroke-width="${(1.6/k).toFixed(2)}" stroke-linecap="round">${ICON.snow}</g>`;
 function hollyArt(){
  let o='';for(const r of [200,-20])o+=`<g transform="translate(100 72) rotate(${r})"><polygon points="${LEAF}"/><path d="M5 0h33" stroke="#fff" stroke-width="1.3"/></g>`;
@@ -595,11 +620,11 @@ function hz2(y,x,w,h){let p='';for(let a=-h-8;a<w+h;a+=16)p+=`<polygon points="$
 /* a right-hand text column: headline, body, To and From */
 function lCol(c,x0,x1,o={}){
  const cx=(x0+x1)/2,w=x1-x0-8,bk=o.black;
- const t=tBlock(c.title,{ff:bk?BLACK:SERIF,it:bk?0:1,wt:bk?900:700,w,h:o.th||30,max:o.tmax||24,min:12,lh:bk?1:1.05},o.y0||28,bk?{ff:BLACK,wt:900,a:'middle',x:cx}:{ff:SERIF,i:1,b:1,a:'middle',x:cx});
+ const t=tBlock(c.title,{ff:bk?BLACK:SERIF,it:bk?0:1,wt:bk?900:700,w,h:o.th||28,max:o.tmax||22,min:12,lh:bk?1:1.05},o.y0||26,bk?{ff:BLACK,wt:900,a:'middle',x:cx}:{ff:SERIF,i:1,b:1,a:'middle',x:cx});
  let s=t.svg,y=t.end+12;
  if(o.orn){s+=orn(y+2,30,cx);y+=18}
- s+=tBody(c,y,128,{ff:bk||o.sans?SANS:SERIF,w:w-6,cx,max:12});
- return s+tf(c,150,o.script?{ff:SERIF,i:1,b:1,s:14,x:x0,x1,gap:26}:{s:13,x:x0,x1,gap:26});
+ s+=tBody(c,y,104,{ff:bk||o.sans?SANS:SERIF,w:w-6,cx,max:11});
+ return s+names(c,110,{cx,w,S:21,d:bk||o.sans?DSAN:DSER});
 }
 function lhHolly(c){
  const o=`<path d="M34 8H286a6 6 0 0 1 6 6V186a6 6 0 0 1-6 6H34L8 166V34z" fill="none" stroke="#000" stroke-width="2"/><circle cx="26" cy="100" r="7" fill="none" stroke="#000" stroke-width="2"/><circle cx="26" cy="100" r="11" fill="none" stroke="#000" stroke-width=".8"/>`;
@@ -608,12 +633,12 @@ function lhHolly(c){
 function lhSnow(c){
  let o=`<rect x="8" y="8" width="284" height="184" rx="10" fill="none" stroke="#000" stroke-width="2"/><rect x="13" y="13" width="274" height="174" rx="7" fill="none" stroke="#000" stroke-width=".8"/>`;
  for(const [x,y,k] of [[30,32,.45],[270,32,.45],[30,168,.35],[270,168,.35],[150,22,.25]])o+=flake(x,y,k);
- const t=tBlock(c.title,{ff:BLACK,wt:900,w:200,h:48,max:40,min:16,lh:1},34,{ff:BLACK,wt:900,a:'middle',x:150});
- return o+t.svg+tBody(c,t.end+12,128,{w:200,cx:150,max:12.5})+tf(c,150,{s:13,x:50,x1:250,gap:26});
+ const t=tBlock(c.title,{ff:BLACK,wt:900,w:200,h:40,max:34,min:16,lh:1},30,{ff:BLACK,wt:900,a:'middle',x:150});
+ return o+t.svg+tBody(c,t.end+10,104,{w:200,cx:150,max:11})+names(c,110,{cx:150,w:220,S:22,d:DSAN});
 }
 function lhSweater(c){
  const o=`<rect x="8" y="8" width="284" height="184" fill="none" stroke="#000" stroke-width="2"/><g transform="matrix(0 -1 1 0 0 200)">${knit()}</g><g transform="matrix(0 -1 -1 0 300 200)">${knit()}</g>`;
- return o+lCol(c,66,234,{black:1,tmax:28,th:56,y0:22});
+ return o+lCol(c,66,234,{black:1,tmax:24,th:44,y0:18});
 }
 function lhTree(c){
  return `<rect x="8" y="8" width="284" height="184" rx="8" fill="none" stroke="#000" stroke-width="2"/><g transform="translate(80 100) scale(1.1) translate(-100 -79)">${treeArt()}</g>`+lCol(c,140,284,{script:1});
@@ -623,34 +648,34 @@ function lhGinger(c){
 }
 function lhDno(c){
  let o=`<rect x="5" y="5" width="290" height="190" fill="none" stroke="#000" stroke-width="2"/>`+hz2(10,10,280,16)+hz2(174,10,280,16);
- const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:268,h:46,max:40,min:14,lh:.98},38,{ff:BLACK,wt:900,a:'middle',x:150});
- const ry=t.end+10;
+ const t=tBlock(up(c.title),{ff:BLACK,wt:900,w:268,h:36,max:32,min:14,lh:.98},34,{ff:BLACK,wt:900,a:'middle',x:150});
+ const ry=t.end+8;
  o+=t.svg+`<rect x="30" y="${ry.toFixed(1)}" width="240" height="2.5"/>`;
- const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:268,h:30,max:26,min:10,lh:1},ry+8,{ff:BLACK,wt:900,a:'middle',x:150});
- return o+b.svg+tf(c,138,{s:12,b:1,gap:24,x:30,x1:270});
+ const b=tBlock(up(c.body),{ff:BLACK,wt:900,w:268,h:24,max:22,min:10,lh:1},ry+6,{ff:BLACK,wt:900,a:'middle',x:150});
+ return o+b.svg+names(c,100,{cx:150,w:240,S:20,d:DSAN});
 }
 function lhSanta(c){
  let o=`<rect x="6" y="6" width="288" height="188" fill="none" stroke="#000" stroke-width="2"/><rect x="6" y="6" width="288" height="28"/>`;
- o+=T(150,26,up(c.title),{s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:270})+santaArt(16,44);
- return o+tBody(c,46,130,{ff:SERIF,w:116,cx:226,max:13})+tf(c,150,{ff:SERIF,i:1,b:1,s:14,x:16,x1:284,gap:26});
+ o+=T(150,26,up(c.title),hfo({s:14,ff:BLACK,wt:900,a:'middle',f:'#fff',ls:1,w:270}))+santaArt(16,44);
+ return o+tBody(c,44,104,{ff:SERIF,w:116,cx:226,max:12})+names(c,110,{cx:150,w:260,S:22});
 }
 function lhNice(c){
  let o=`<rect x="6" y="6" width="288" height="188" fill="none" stroke="#000" stroke-width="4"/><rect x="13" y="13" width="274" height="174" fill="none" stroke="#000" stroke-width="1"/>`;
  for(const [x,y] of [[13,13],[287,13],[13,187],[287,187]])o+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})"/>`;
  o+=`<polygon points="${starPts(64,100,40,33,20)}"/><circle cx="64" cy="100" r="28" fill="#fff"/><circle cx="64" cy="100" r="25" fill="none" stroke="#000" stroke-width="1"/>`;
  o+=T(64,89,'SANTA',{s:6.5,b:1,a:'middle',ls:1})+T(64,106,'NICE',{s:15,ff:BLACK,wt:900,a:'middle'})+T(64,117,'APPROVED',{s:6.5,b:1,a:'middle',ls:.6});
- const t=tBlock(c.title,{ff:SERIF,wt:700,w:156,h:30,max:22,min:12,lh:1.05},26,{ff:SERIF,b:1,a:'middle',x:198});
- const y=Math.round(t.end+12),bx=x=>`<rect x="${x}" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/>`;
+ const t=tBlock(c.title,{ff:SERIF,wt:700,w:156,h:28,max:22,min:12,lh:1.05},24,{ff:SERIF,b:1,a:'middle',x:198});
+ const y=Math.round(t.end+10),bx=x=>`<rect x="${x}" y="${y}" width="13" height="13" fill="none" stroke="#000" stroke-width="1.8"/>`;
  o+=t.svg+bx(130)+`<path d="M132.5 ${y+6.5}l3.5 3.5 7-9" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`+T(148,y+11,'NICE',{s:11,b:1})+bx(200)+T(218,y+11,'NAUGHTY',{s:11,b:1});
- return o+tBody(c,y+28,130,{ff:SERIF,w:150,cx:198,max:12})+tf(c,150,{ff:SERIF,i:1,b:1,s:14,x:116,x1:280,gap:26});
+ return o+tBody(c,y+24,104,{ff:SERIF,w:150,cx:198,max:11})+names(c,110,{cx:198,w:156,S:21});
 }
 function lhPost(c){
  let o=`<rect x="4" y="4" width="292" height="192" rx="3" fill="none" stroke="#000" stroke-width="1.6"/>`;
- o+=T(12,16,'FROM:',{s:7,b:1})+T(12,29,up(c.from),{s:10,b:1,w:150})+`<rect x="170" y="9" width="1.2" height="25"/>`;
+ o+=T(12,16,'FROM:',{s:7,b:1})+postName(c,12,31,c.from,13,150)+`<rect x="170" y="9" width="1.2" height="25"/>`;
  o+=T(288,19,'1 OF 1',{s:8,b:1,a:'end'})+T(288,33,'DEC 25',{s:12,b:1,a:'end'});
- o+=`<rect x="4" y="38" width="292" height="1.6"/>`+T(12,50,'SHIP TO:',{s:7,b:1})+T(12,74,up(c.to),{s:20,b:1,w:226});
+ o+=`<rect x="4" y="38" width="292" height="1.6"/>`+T(12,50,'SHIP TO:',{s:7,b:1})+postName(c,12,77,c.to,24,226);
  o+=`<rect x="248" y="43" width="38" height="38"/>`+T(267,75,'1',{s:32,b:1,a:'middle',f:'#fff'});
- o+=`<rect x="4" y="86" width="292" height="2.5"/><rect x="4" y="94" width="292" height="20"/>`+T(12,108,up(c.title),{s:11,b:1,f:'#fff',w:276});
+ o+=`<rect x="4" y="86" width="292" height="2.5"/><rect x="4" y="94" width="292" height="20"/>`+T(12,108,up(c.title),hfo({s:11,b:1,f:'#fff',w:276}));
  o+=`<svg x="12" y="120" width="180" height="38" viewBox="0 0 400 62" preserveAspectRatio="none">${bars(hash(c.to+'|'+c.from))}</svg>`;
  o+=T(204,128,'ROUTE',{s:6,b:1})+T(204,144,'NP 12-25',{s:15,b:1,w:84})+T(204,152,'DO NOT OPEN UNTIL',{s:6})+T(204,160,'CHRISTMAS MORNING',{s:7,b:1,w:84});
  o+=T(12,170,'TRACKING #: NP 1225 '+now.getFullYear(),{s:7,b:1,w:276})+`<rect x="4" y="174" width="292" height="1.2"/>`;
@@ -663,7 +688,8 @@ function lhElf(c){
 const TLH={holly:lhHolly,snow:lhSnow,sweater:lhSweater,tree:lhTree,ginger:lhGinger,dno:lhDno,santa:lhSanta,nice:lhNice,post:lhPost,elf:lhElf};
 function tagSVG(c,main){
  const h=c.orient==='h',W=h?300:200,H=h?200:300,draw=h?(TLH[c.layout]||lhHolly):(TL[c.layout]||tgHolly);
- return `<svg${main?' id="lab"':''}${h?' class="land"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${SANS}" fill="#000"${main?' role="img" aria-label="Gift tag preview"':' aria-hidden="true"'}><rect width="${W}" height="${H}" fill="#fff"/>${draw(c)}</svg>`;
+ CUR=c;let art;try{art=draw(c)}finally{CUR=null}
+ return `<svg${main?' id="lab"':''}${h?' class="land"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${SANS}" fill="#000"${main?' role="img" aria-label="Gift tag preview"':' aria-hidden="true"'}><rect width="${W}" height="${H}" fill="#fff"/>${art}</svg>`;
 }
 
 /* ---------- state ---------- */
@@ -996,6 +1022,7 @@ function setMode(m){
 }
 
 $('service').innerHTML=SERV.map(s=>`<option value="${s.k}">${esc(s.label)}</option>`).join('');
+for(const id of ['tNameFont','tHeadFont'])$(id).innerHTML=FONTS.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
 $('tLayout').innerHTML=TAGS.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join('');
 $('form').addEventListener('input',e=>{
  const t=e.target;
@@ -1021,6 +1048,7 @@ $('tform').addEventListener('input',e=>{
  const t=e.target,k=TMAP[t.id];if(!k)return;
  ts[k]=t.value;if(t.id==='tLayout'){ts.idea=t.value;mark()}
  if(t.id==='tOrient'){setPage();tagIdeas()}
+ if(t.id==='tNameFont'||t.id==='tHeadFont')ensureFont(t.value).then(()=>{render();tagIdeas()});
  render();save();if(t.id==='tTo'||t.id==='tFrom')tagThumbsLater();
 });
 $('sideTags').addEventListener('click',e=>{const b=e.target.closest('.idea');if(b)applyTag(b.dataset.id)});
@@ -1035,10 +1063,37 @@ $('bReset').addEventListener('click',()=>{st={...DEF,stickers:[...DEF.stickers]}
 $('cReset').addEventListener('click',()=>{cs={...CDEF};cfill();render();mark();save();msg('Back to the default card.')});
 
 /* ---------- export ---------- */
-function toCanvas(dpi){
+const FCACHE={};
+function fontFace(f){
+ if(FCACHE[f.id])return FCACHE[f.id];
+ return FCACHE[f.id]=(async()=>{
+  const css=await (await fetch(`https://fonts.googleapis.com/css2?family=${f.g}&display=swap`)).text();
+  const blocks=css.split('/*').map(b=>b.trim()).filter(b=>b.includes('@font-face'));
+  let pick=blocks.filter(b=>/^latin \*\//.test(b));if(!pick.length)pick=blocks;
+  let out='';
+  for(const b of pick){
+   const face=b.slice(b.indexOf('@font-face')),m=face.match(/url\((https:[^)]+)\)/);if(!m)continue;
+   const u=new Uint8Array(await (await fetch(m[1])).arrayBuffer());let bin='';
+   for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+   out+=face.replace(m[1],'data:font/woff2;base64,'+btoa(bin))+'\n';
+  }
+  if(!out)throw new Error('font');
+  return out;
+ })().catch(e=>{delete FCACHE[f.id];throw e});
+}
+async function embedFonts(xml){
+ let css='';
+ for(const f of FONTS)if(f.g&&xml.includes(f.fam)){try{css+=await fontFace(f)}catch(e){fontWarn=true}}
+ return css;
+}
+let fontWarn=false;
+async function toCanvas(dpi){
+ const [iw,ih]=mode==='tags'?tagDims():[4,6],W=iw*dpi,H=ih*dpi;
+ let xml=new XMLSerializer().serializeToString($('lab')).replace('<svg',`<svg width="${W}" height="${H}"`);
+ fontWarn=false;
+ const css=await embedFonts(xml);
+ if(css)xml=xml.replace(/<svg[^>]*>/,m=>m+`<style>${css}</style>`);
  return new Promise((res,rej)=>{
-  const [iw,ih]=mode==='tags'?tagDims():[4,6],W=iw*dpi,H=ih*dpi;
-  const xml=new XMLSerializer().serializeToString($('lab')).replace('<svg',`<svg width="${W}" height="${H}"`);
   const img=new Image();
   img.onload=()=>{
    const c=document.createElement('canvas');c.width=W;c.height=H;
@@ -1064,12 +1119,12 @@ async function saveFile(blob,name){
 }
 const fname=ext=>mode==='cards'?`card-${cs.idea||'custom'}-4x6.${ext}`:mode==='tags'?`gift-tag-${ts.idea||'custom'}-${tagDims().join('x')}.${ext}`:`gift-label-${st.idea||'custom'}-4x6.${ext}`;
 $('bPng').addEventListener('click',async()=>{
- try{const dpi=+$('dpi').value;msg('Rendering…');const c=await toCanvas(dpi);const b=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(b,fname('png'))}
+ try{const dpi=+$('dpi').value;msg('Rendering…');const c=await toCanvas(dpi);const b=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(b,fname('png'));if(fontWarn)msg('Saved, but a web font could not be built into the file, so it uses a fallback font.')}
  catch(e){msg('Could not render the PNG in this browser.')}
 });
 $('bPdf').addEventListener('click',async()=>{
  if(!window.jspdf){msg('PDF library did not load. Use Download PNG instead.');return}
- try{msg('Rendering…');const c=await toCanvas(300);const [iw,ih]=mode==='tags'?tagDims():[4,6];const doc=new window.jspdf.jsPDF({orientation:iw>ih?'landscape':'portrait',unit:'in',format:[iw,ih]});doc.addImage(c,'PNG',0,0,iw,ih);await saveFile(doc.output('blob'),fname('pdf'))}
+ try{msg('Rendering…');const c=await toCanvas(300);const [iw,ih]=mode==='tags'?tagDims():[4,6];const doc=new window.jspdf.jsPDF({orientation:iw>ih?'landscape':'portrait',unit:'in',format:[iw,ih]});doc.addImage(c,'PNG',0,0,iw,ih);await saveFile(doc.output('blob'),fname('pdf'));if(fontWarn)msg('Saved, but a web font could not be built into the file, so it uses a fallback font.')}
  catch(e){msg('Could not build the PDF in this browser.')}
 });
 $('bPrint').addEventListener('click',()=>{
@@ -1079,6 +1134,7 @@ $('bPrint').addEventListener('click',()=>{
 window.addEventListener('beforeprint',()=>{$('pr').innerHTML=$('labwrap').innerHTML});
 
 fill();cfill();tfill();setMode(mode);ideas();cardIdeas();tagIdeas();
+Promise.all([ensureFont(ts.nameFont),ensureFont(ts.headFont)]).then(()=>{render();tagIdeas()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render();ideas();cardIdeas();tagIdeas()});
 }
 </script>
